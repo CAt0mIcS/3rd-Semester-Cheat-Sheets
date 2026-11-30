@@ -1,13 +1,108 @@
+\begin{sectionbox}
+    \subsection{Grundlagen}
+    \subsubsection{Funktion}
+    \textsl{function ret = name(param1, param2) \\ ... \\ ret = ... \\ end}
+
+    \subsubsection{Vektoren}
+    \begin{tabular*}{\columnwidth}{ll}
+        \textsl{t = (0:N-1) / fs} & Erzeugt N Werte $\in [0, \frac{N-1}{fs}]$ \\
+        \textsl{linspace(start, end, N)} & Erzeugt N Werte $\in[\text{start}, \text{end}]$ \\
+        & $\text{Abstand } = \frac{\text{end}-\text{start}}{N-1}$
+    \end{tabular*}
+
+    \subsubsection{Graphen TODO}
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsection{Numerische Operatoren}
+    \begin{tabular*}{\columnwidth}{ll}
+        $\frac{d}{\diff t}x(t)$ & \textsl{fs * diff(x)} \\
+        $\int_0^t x(\tau)\diff\tau$ & \textsl{ts * cumsum(x)} (Funktion) \\
+        $\int_0^{T_0} x(t)\diff t$ & \textsl{ts * sum(x)} (einzelner Wert)
+    \end{tabular*}
+\end{sectionbox}
+
+
 \subsection{DFR}
 $x[k] = \frac{1}{N}$fft(x)
 
-\subsection{DFT}
 \subsubsection{X = fft(x)}
 Bei Samplingfrequenz $f_s$ bekommt man für ein $T$-Langes Zeitsignal ein $f_s$-Langes Frequenzsignal mit Schritten $\frac{\Delta f}{T}$ \\
 Achsensymmetrie bei $f=\frac{f_s}{2}$, achsensymmetr. für Realteil, punktsymmetr. für Imaginärteil \\
 \includegraphics[width = \linewidth]{img/DFT-1.jpg}
 
-\subsubsection{X = fftshift(fft(x))}
-Signal wird so verschoben, dass es symmetr. um $f=0$ ist
+\subsubsection{X = fftshift(fft(x)), f = fftshift(f)}
+Signal wird so verschoben, dass es symmetr. um $f=0$ ist. \\
 
-TODO: Skalierung vom Amplitudenspektrum
+\subsection{DFT}
+
+\paragraph{Grundgrößen}
+\begin{align*}
+  T_s &= \frac{1}{f_s}, & N &= \text{\texttt{length(x)}} = f_s\,T, \quad T = N\,T_s = \frac{N}{f_s},\\
+  \Delta f &= \frac{1}{T} = \frac{f_s}{N}, & f_k &= k\,\Delta f, \qquad \text{Matlab-Index} = k+1
+\end{align*}
+Zählen (wie viele Werte, gerade/ungerade, welcher Index) immer mit $N$, $f_s$ kommt nur in $\Delta f$ vor.
+Bin-Nummer $k$ ist keine Frequenz: immer $\cdot\,\Delta f$.
+
+\paragraph{Frequenzvektor}
+Bins nur bei ganzzahligen $k$. $\frac{f_s}{2} = \frac{N}{2}\Delta f$ ist nur für gerades $N$ ein Bin und zählt als $-\frac{f_s}{2}$ (Alias).
+\begin{align*}
+  N \text{ gerade:}   &\quad -\tfrac{N}{2}\,\Delta f \;\dots\; \left(\tfrac{N}{2}-1\right)\Delta f \\
+  N \text{ ungerade:} &\quad -\tfrac{N-1}{2}\,\Delta f \;\dots\; \tfrac{N-1}{2}\,\Delta f \\
+  \text{allgemein:}   &\quad k = -\left\lfloor \tfrac{N}{2}\right\rfloor, \dots, \left\lceil \tfrac{N}{2}\right\rceil - 1
+\end{align*}
+Alias-Regel: $f_k \ge \frac{f_s}{2} \;\Rightarrow\; f_k - f_s$.
+\begin{verbatim}
+N  = length(x);  df = fs/N;
+
+% Reihenfolge von fft(x)
+f_dft = [0:ceil(N/2)-1, -floor(N/2):-1] * df;
+
+
+% zu fftshift(fft(x))
+f_c   = (-floor(N/2):ceil(N/2)-1) * df;
+\end{verbatim}
+Nyquist-Frequenz normalerweise nur im neg. Bereich bei geradem $N$
+
+\paragraph{Skalierung}
+\[
+  X[k] = \sum_{n=0}^{N-1} x[n]\,e^{-j2\pi\frac{kn}{N}}, \qquad
+  c_k = \frac{X[k]}{N}, \qquad c_{-k} = \frac{X[N-k]}{N}
+\]
+\texttt{fft} teilt nicht durch $N$. Für $x(t) = A\cos(2\pi f_0 t + \varphi)$ mit $f_0 = k_0\,\Delta f$:
+\[
+  \frac{X[k_0]}{N} = \frac{A}{2}\,e^{j\varphi}, \qquad \frac{X[N-k_0]}{N} = \frac{A}{2}\,e^{-j\varphi}
+\]
+Ohne $/N$ ist der Peak $\frac{AN}{2}$ (z.\,B.\ $A=1$, $N=50$: 25).
+Zwei Peaks im vollen \texttt{fft}-Vektor: $+f_0$ und $-f_0$ (Index $N-k_0$).
+
+\paragraph{Einseitiges Amplitudenspektrum}
+$K = \lfloor N/2 \rfloor + 1$ Werte von $0$ bis $\le \frac{f_s}{2}$:
+\[
+  A_0 = \frac{|X[0]|}{N}, \qquad
+  A_k = \frac{2\,|X[k]|}{N} \ \left(0<k<\tfrac{N}{2}\right)
+\]
+\[
+  A_{N/2} = \frac{|X[N/2]|}{N} \ (\text{nur } N \text{ gerade, Nyquist})
+\]
+DC und Nyquist nicht verdoppeln: Sie haben keinen eigenen Partner bei negativer Frequenz.
+\begin{verbatim}
+function [amp, freq] = get_S_amp_ss(s, fs)
+    N = length(s);
+    K = floor(N/2) + 1;
+    X = fft(s) / N;
+    amp = 2 * abs(X(1:K));
+    amp(1) = amp(1) / 2;                % DC
+    if mod(N, 2) == 0
+        amp(end) = amp(end) / 2;        % Nyquist
+    end
+    freq = (0:K-1) * fs / N;
+end
+\end{verbatim}
+
+\paragraph{Leakage / Fensterlänge}
+Ein Sinus landet nur dann in genau einem Bin, wenn $f_0$ auf dem Raster liegt
+(ganzzahlige Anzahl Perioden im Fenster):
+\[
+  f_0 = k_0\,\Delta f \quad\Leftrightarrow\quad \frac{N f_0}{f_s} = f_0\,T \ \text{ganzzahlig}
+\]
