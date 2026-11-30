@@ -56,9 +56,36 @@
 
     \subsubsection{Bekannte Transformationen}
     \begin{tabularx}{\columnwidth}{ll}
-        $\dfrac{1}{1+t^2}$ & $\pi e^{-|\omega|}$             \\
-        $t^n e^{-|t|}\theta(t)$         & $\dfrac{n!}{(1+i\omega)^{n+1}}$
+        $\dfrac{1}{1+t^2}$      & $\pi e^{-|\omega|}$             \\
+        $t^n e^{-|t|}\theta(t)$ & $\dfrac{n!}{(1+i\omega)^{n+1}}$
     \end{tabularx}
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsubsection{Transformationsreihenfolge}
+    \begin{enumerate}
+        \item \textbf{Operationen an $g$ selbst} (Ableitung, Integral oder Multiplikation mit $x$, sofern sie direkt an $g$ hängen):
+            \begin{align*}
+                h_1(x) &= g^{(n)}(x) \FT H_1(f) = (j2\pi f)^n G(f) \\
+                h_1(x) &= x^n g(x) \FT H_1(f) = \left(\frac{j}{2\pi}\right)^n \frac{\diff^n G(f)}{\diff f^n} \\
+                h_1(x) &= \int_{-\infty}^{x} g(\tau)\diff\tau \FT H_1(f) = \frac{G(f)}{j2\pi f} + \frac{1}{2}G(0)\delta(f)
+            \end{align*}
+            \emph{Achtung:} $x^n$ wird in Schritt~\ref{it:shift} und \ref{it:scale} mittransformiert, aus $x^n g(x)$ wird $(ax+b)^n g(ax+b)$.
+            Steht in der Aufgabe $x^n g(ax+b)$, vorher $x = \frac{u-b}{a}$ mit $u = ax+b$ einsetzen und in mehrere Ketten aufteilen.
+        \item \label{it:shift} \textbf{Verschiebung} ($x \to x+b$):
+            \[
+                h_2(x) = h_1(x+b) \FT H_2(f) = e^{j2\pi f b}H_1(f)
+            \]
+        \item \label{it:scale} \textbf{Skalierung} ($x \to ax$); im Frequenzbereich überall $f \to f/a$ ersetzen:
+            \[
+                h_3(x) = h_2(ax) \FT H_3(f) = \frac{1}{|a|}H_2\left(\frac{f}{a}\right)
+            \]
+        \item \textbf{Äußere Operationen} (Konstante, Modulation, Ableitung/Integral des Gesamtausdrucks):
+            \begin{gather*}
+                h_4(x) = c\,h_3(x) \FT H_4(f) = c\,H_3(f) \\
+                h_4(x) = e^{j2\pi f_0 x} h_3(x) \FT H_4(f) = H_3(f-f_0) \\
+            \end{gather*}
+        \end{enumerate}
 \end{sectionbox}
 
 \begin{sectionbox}
