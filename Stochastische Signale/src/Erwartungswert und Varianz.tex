@@ -1,10 +1,10 @@
 \begin{sectionbox}
     \subsubsection{Korrelation}
-    Man sagt, dass $\E[XY]$ die \textbf{Korrelation} von $X$ und $Y$ ist. 
+    Man sagt, dass $\E[XY]$ die \textbf{Korrelation} von $X$ und $Y$ ist.
     $X,Y$ sind unkorreliert, g.d.w $\E[XY]=\E[X]\E[Y] \Leftrightarrow \Cov[X,Y]=0$ \\
     \begin{tabular*}{\linewidth}{ll}
         $X,Y$ sto. unabh. & $\Rightarrow \Cov[X,Y]=0$ \\
-                          & $\Rightarrow \E[X,Y]=\E[X]\E[Y]$
+        & $\Rightarrow \E[X,Y]=\E[X]\E[Y]$
     \end{tabular*}
     Die Umkehrungen gelten nicht!
 \end{sectionbox}
@@ -48,7 +48,7 @@ Streuung um den Erwartungswert. Mittlere quadratische Abweichung um den Erwartun
     \begin{itemize}
         \item $\Var[X] \ge 0 \qquad \Var[c] = 0$ für $c=$ const.
         \item $\Var[X+c] = \Var[X]$
-        \item $\Var[cX] = x^2\Var[X]$
+        \item $\Var[cX] = c^2\Var[X]$
         \item $\Var[X+Y] = \Var[X] + 2\Cov[X,Y] + \Var[Y]$
         \item $\Var[X]=\Cov[X,X]$
     \end{itemize}
@@ -70,7 +70,35 @@ Streuung um den Erwartungswert. Mittlere quadratische Abweichung um den Erwartun
         \item $\Cov[\alpha X + \beta, \gamma Y + \delta]=\alpha\gamma\Cov[X,Y]$
         \item $\Cov[X+U, Y+V] = \Cov[X,Y] + \Cov[X,V] + \Cov[U,Y] + \Cov[U,V]$
     \end{itemize}
-    
+\end{sectionbox}
 
+\begin{sectionbox}
+    \subsubsection{Lineare Regression}
+    Große Anzahl an Messpunkten $\hat y[i] = x_i$, welche man mit einer Gerade $y=ax+b$ approximieren will. \\
+    \begin{emphbox}
+        \textsl{Finde $a$, $b$, sodass der Erwartungswert des mittleren quadratischen Fehlers (mean squared error) minimal wird}
+        \begin{align*}
+             & MSE(a,b) = \E\left[(Y-\hat Y)^2\right]=         \\
+             & \E[Y^2]-2a\E[XY]-2b\E[Y]+a^2E[X^2]+2ab\E[X]+b^2
+        \end{align*}
+    \end{emphbox}
+
+    Mit Ableiten nach $a$ und $b$ und Ableitung = $0$ folgt
+    \begin{equation*}
+        a=\frac{\Cov[X,Y]}{\Var[X]} \quad b = -\frac{\Cov[X,Y]}{\Var[X]}\E[X] + \E[Y]
+    \end{equation*}
+
+    Mit normalisierten ZVs folgt
+    \begin{equation*}
+        \hat Y^{(N)}=\underbrace{\Cov\left[X^{(N)}, Y^{(N)}\right]}_{p_{XY}: \text{ Korrelationskoeffizient}}\left(X^{(N)} - \E\left[^{(N)}\right]\right) + \E\left[Y^{(N)}\right]
+    \end{equation*}
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsubsection{Normalisieren einer ZV}
+    Multiplikation mit Faktor $\alpha$, sodass $\Var[\alpha X]=1$
+    \begin{equation*}
+        X^{(N)} = \frac{X}{\sqrt{\Var[X]}}
+    \end{equation*}
 \end{sectionbox}
 
