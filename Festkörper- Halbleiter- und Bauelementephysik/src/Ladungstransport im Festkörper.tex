@@ -1,0 +1,56 @@
+\subsection{Drude-Modell}
+Klassische Beschreibung eines Elektrons im freien Raum. \\
+\textbf{Gültigkeitsbereich}: Bei Halbleitern, da die Ladungsträgerdichte sehr klein.
+
+\subsection{Sommerfeld-Modell}
+Quantenmechanische Beschreibung eines Elektrons im freien Raum. \\
+\textbf{Gültigkeitsbereich}: Bei einfachen Metallen und Edelmetallen ist das Leitungsband etwa halb gefüllt.
+Die Fermi-Kugel liegt dann größtenteils innerhalb der 1. Brillouinzone, weit weg von den Bandlücken.
+Die Elektronen sind deshalb fast frei.
+
+\begin{sectionbox}
+    \subsubsection{Effektive Masse}
+    Berücksichtigt die Wechselwirkungen der Elektronen mit den Atomrümpfen
+    \begin{equation*}
+        m^* = \hbar^2 \left(\frac{d^2}{dk^2} E(k)\right)
+    \end{equation*}
+\end{sectionbox}
+
+\subsection{Bändermodell}
+Quantenmechanische Beschreibung eines Elektrons im periodischen Gitterpotential
+
+\subsection{Drude- vs.\ Sommerfeld-Modell}
+\begin{dstab}{Grundlagen}
+    Ansatz & klassisch: Gas freier Teilchen & semi-quantenmech.: quasi-freie e$^-$ im Potentialkasten, Schrödinger-Gl.\ + Pauli-Prinzip \\
+    Masse & $m^*=m_0$ & $m^*\ne m_0$ \\
+    Energie & kontinuierlich, $\langle E\rangle=\frac32k_BT$ & $E=\frac{\hbar^2k^2}{2m}$ (quasi-kontinuierliches Band); bei $T=0$ besetzt bis $E_F$ \\
+    Geschw. & thermisch: $v_{\ir th}=\sqrt{\frac{3k_BT}{m}}$ $\approx1{,}2\cdot10^5\,\si{\metre\per\second}$ (RT), $\propto\sqrt T$ & $v_F=\frac{\hbar k_F}{m}=\sqrt{\frac{2E_F}{m}}$ $\approx1{,}6\cdot10^6\,\si{\metre\per\second}$ (Cu), quasi $T$-unabhängig \\
+\end{dstab}
+\begin{dstab}{Transport}
+    Bewegungs\-gleichung & $m\frac{d\vec v}{dt}=-e\vec E-m\frac{\vec v}{\tau}$ & $\hbar\dot{\vec k}=-e\vec E\ \Rightarrow\ \delta\vec k=-\frac{e\vec E}{\hbar}\,\delta t$; Aufgrund Streuung: $\hbar\dot{\vec k}=-e\vec E-\hbar\frac{\delta\vec k}{\tau}$ \\
+    Bild im $\vec E$-Feld & Drift $\vec v_d=-\mu\vec E$ überlagert regellose thermische Bewegung & Fermi-Kugel um $\delta k$ verschoben; Streuung $\Rightarrow$ dyn.\ Gleichgewicht $\dot{\vec k}=0$ \\
+    Strom\-träger & \emph{alle} e$^-$, mit kleiner $v_d$ & nur \emph{wenige} e$^-$ an der Fermi-Fläche, aber mit $v_F$ groß \\
+    Leitfähig\-keit & $\sigma=\frac{n_{\rho\ir el}e^2\tau}{m}=n_{\rho\ir el}e\mu$, \quad $\mu=\frac{e\tau}{m}$ & gleiche Form, aber $\tau=\tau(E_F)$ = Streuzeit der e$^-$ an der Fermi-Kante \\
+    Streuung & Stöße mit Atomrümpfen; $\tau\approx10^{-14}\,\si{\second}$ nur phänomenologisch & an Phononen und an Fremdatomen: $\frac1\tau=\frac1{\tau_{\ir ph}}+\frac1{\tau_i}$ $\Rightarrow\ \rho=\rho_{\ir ph}+\rho_i \; [\si{\ohm\meter}]$ \\
+    Freie Weglänge & $l=v_{\ir th}\tau\approx2\,\si{\nano\metre}$ (wenige Atomabstände) & $l=v_F\tau\approx30\,\si{\nano\metre}$ (Cu, RT) $\gg$ Gitterkonstante \\
+\end{dstab}
+\begin{dstab}{Wärme \& Magnetismus}
+    Anregbare e$^-$ & alle & nur im Fenster $\pm2k_BT$ um $E_F$: $n_{\ir eff}\approx D(E_F)\,2k_BT$ $=3n_{\rho\ir el}\frac{k_BT}{E_F}\approx1\,\%$ (RT) \\
+    Wärmekap. & $\frac{C_{\ir el}}{V}=\frac32n_{\rho\ir el}k_B$, $T$-unabhängig & $\frac{C_{\ir el}}{V}\approx6n_{\rho\ir el}k_B\frac{k_BT}{E_F}\propto T$, bei RT $<1\,\%$ von $C_{\ir ph}$ \\
+    Wärmeleitf. & $\lambda_{\ir el}=\frac13\frac{C_{\ir el}}{V}v_{\ir th}^2\tau$ & $\lambda_{\ir el}=\frac13\frac{C_{\ir el}}{V}v_F^2\tau$ $\approx\frac{4n_{\rho\ir el}k_B^2T\tau}{m}$ \\
+    Wiede\-mann-Franz & $\frac{\lambda_{\ir el}}{\sigma T}=\frac32\frac{k_B^2}{e^2}$ $\approx1{,}11\cdot10^{-8}\,\si{\volt\squared\per\kelvin\squared}$; nur zufällig nah dran: $C_{\ir el}$ zu groß, $v^2$ zu klein (je Faktor $\sim10^2$) & $\frac{\lambda_{\ir el}}{\sigma T}=\frac{\pi^2}{3}\frac{k_B^2}{e^2}=L$ $=2{,}44\cdot10^{-8}\,\si{\volt\squared\per\kelvin\squared}$ \\
+    Para\-magn.\ der e$^-$ & klassisch (Spin $\frac12$, Boltzmann): Curie, $\chi=\frac{n_{\rho\ir el}\mu_0\mu_B^2}{k_BT}\propto\frac1T$ (widerspricht Messung) & Pauli: $\chi=\mu_0\mu_B^2D(E_F)$ $=\frac32\frac{n_{\rho\ir el}\mu_0\mu_B^2}{k_BT_F}$, schwach und $T$-unabhängig \\
+\end{dstab}
+
+\subsection{Supraleiter}
+\begin{sectionbox}
+\begin{itemize}
+    \item $0\si{\ohm}$ Widerstand bei $T < T_C$. Idealer Diamagnet. Verdrängt das Magnetfeld im inneren
+    \item gut leitende Metalle und Ferromagneten werden nie zu Supraleitern
+    \item Ströme laufen sehr oberflächennah: $j_{s,0}=\frac{B_C(0)}{\mu_0\lambda_L}$
+\end{itemize}
+$B_C(T) = B_C(0)\left(1-\left(\dfrac{T}{T_C}\right)^2\right) \quad \lambda_L = \sqrt{\dfrac{m}{\mu_0ne^2}}$ \\
+Londongl.: $\vec E = \lambda_L \dot{\vec j}_s \quad \rot \vec j_s = -\frac{1}{\lambda_L}\vec B$
+\end{sectionbox}
+
+    

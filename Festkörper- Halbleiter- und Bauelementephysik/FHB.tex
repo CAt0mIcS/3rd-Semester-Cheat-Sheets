@@ -3,6 +3,7 @@
 \usepackage{lastpage}
 \usepackage{amsmath}
 \usepackage{tabularx}
+\usepackage{booktabs}
 
 % Colors
 \RequirePackage{latex4ei/latex4ei_colors}
@@ -12,6 +13,19 @@ colorlinks=true,
 linkcolor=col_link,
 urlcolor=col_link,
 citecolor=col_link,
+}
+
+\newcolumntype{Y}[1]{>{\hsize=#1\hsize\raggedright\arraybackslash\hspace{0pt}}X}
+
+\newenvironment{dstab}[1]{
+    \noindent\renewcommand{\arraystretch}{1.2}\setlength{\extrarowheight}{2pt}%
+    \tabularx{\columnwidth}{@{}Y{0.56}Y{1.12}Y{1.32}@{}}
+    \toprule
+    \textbf{#1} & \textbf{Drude} & \textbf{Sommerfeld} \\
+    \midrule
+}{
+    \bottomrule
+    \endtabularx\par\medskip
 }
 
 
@@ -31,8 +45,11 @@ citecolor=col_link,
 \section{Mechanische und thermische Eigenschaften des Festkörpers}
 \input{src/Festkörpereigenschaften.tex}
 
-\section{Elektronen im Festkörper}
+\section{Elektronen im Festkörper - Sommerfeld}
 \input{src/Elektronen im Festkörper.tex}
+
+\section{Ladungstransport im Festkörper}
+\input{src/Ladungstransport im Festkörper.tex}
 
 \vspace{-4mm}
 
