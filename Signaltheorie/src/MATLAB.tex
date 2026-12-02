@@ -44,6 +44,12 @@ Signal wird so verschoben, dass es symmetr. um $f=0$ ist. \\
 Zählen (wie viele Werte, gerade/ungerade, welcher Index) immer mit $N$, $f_s$ kommt nur in $\Delta f$ vor.
 Bin-Nummer $k$ ist keine Frequenz: immer $\cdot\,\Delta f$.
 
+\paragraph{FFT-Varianten}
+\begin{itemize}
+  \item Gesamte FFT, inklusive negative Frequenzen (standard)
+  \item FFT mit nur pos. Frequenzen inkl. Nyquist: \begin{verbatim} dft = dft(1:floor(N/2)) \end{verbatim}
+\end{itemize}
+
 \paragraph{Frequenzvektor}
 Bins nur bei ganzzahligen $k$. $\frac{f_s}{2} = \frac{N}{2}\Delta f$ ist nur für gerades $N$ ein Bin und zählt als $-\frac{f_s}{2}$ (Alias).
 \begin{align*}
@@ -106,3 +112,8 @@ Ein Sinus landet nur dann in genau einem Bin, wenn $f_0$ auf dem Raster liegt
 \[
   f_0 = k_0\,\Delta f \quad\Leftrightarrow\quad \frac{N f_0}{f_s} = f_0\,T \ \text{ganzzahlig}
 \]
+
+\textbf{Lösung}: Anwendung einer Fensterfunktion, um Leakage zu verringern mit Amplitudenkorrekturterm 
+\begin{equation*}
+  CPG = \frac{\sum_{n=0}^{N-1}w[n]}{N} \quad \text{amp-corrected} = \frac{\text{amp}}{CPG}
+\end{equation*}

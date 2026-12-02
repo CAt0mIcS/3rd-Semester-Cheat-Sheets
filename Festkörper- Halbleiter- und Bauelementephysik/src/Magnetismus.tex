@@ -1,0 +1,70 @@
+\begin{description}
+    \item[Magnetische Flussdichte] $\vec B = \vec B_{\ir ext} + \mu_0\vec M$
+    \item[Magnetisierung] $\vec M=\chi\vec H=\frac{N}{V}\vec m$: Antwort des Stoffes auf externes Magnetfeld mit $N$ magnet. Dipole (Dichte $n$) und $\vec m$ mittleres Dipolmoment
+    \item[magnet. Suszeptibilität] TODO
+    \item[magnet. Permeabilität] $\mu_r = \chi + 1$
+    \item[Gesamtbahndrehimpuls] $\vec J = \vec L + \vec S$
+    \item[Gesamtes magnet. Moment] $M_z = -g\mu_B M$ mit $M \in [-J,J]\subset \mathbb N$: magnetische Gesamtquantenzahl
+\end{description}
+
+
+\begin{sectionbox}
+    \subsection*{Elementare Dipole}
+    \begin{description}
+        \item[Bahndrehimpuls] klass. Bewegung der Elektronen um den Kern $\vec L = \vec r \times m_0 \vec v = m_0 r^2 \vec \omega$
+        \item[Spinimpuls] $\vec S$ qm. Spin der Elektronen um sich selbst
+        \item[Magnet. Moment] $\vec m = I \vec A = -\frac{1}{2} e r^2 \vec \omega = - \frac{e}{2m_0} \vec L \quad m_z=-\mu_Bm$
+        \item[g-Faktor] Verhältnis zw. gemessenem magnet. Moment und klassisch zu erwartenem $g = 1+ \frac{J(J+1) + S(S+1) - L(L+1)}{2J(J+1)}$ \\
+                    Spezial: $S=0 \Ra g=1$ (unreal) \qquad $L=0 \Ra g=2$
+    \end{description}
+    
+    
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsection*{Diamagnetismus ($\mu_{\ir r} < 1$)}
+    Wirkung der Lorentzkraft. Immer aktiv, wird aber von Para- und Ferromag. überlagert. Temperatur\textbf{un}abhängig.\\
+    $\chi_{\ir dia}^{\ir m} = \frac{\vec M}{\vec H} = - \frac{NZ^* e^2 \ol{r^2} \mu_0}{6m_{\ir e}}$ \\
+    $\vec m_{\ir dia} = -\frac{e}{2m_{\ir e}}\vec L_{\ir dia} = -\frac{e^2r^2}{4m_{\ir e}}\mu_0 \vec H$
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsection*{Paramagnetismus ($\mu_{\ir r} > 1$)}
+    Material besitzt magnetische Dipolmomente. (Unvollständige Elektronenschalen $\Rightarrow J\ne 0$)\\
+    Orientierungsstatistische Verteilung durch Temperatur\\
+    Curiesches Gesetz: $\chi_{\ir para}^{\ir m} = \frac{C}{T} = \frac{N \mu_0 g^2 J(J+1)\mu_{\ir B}^2}{3 k_{\ir B} T}$
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsection*{Paramagnetismus der Leitungselektronen ($\mu_{\ir r} \gg 1$)}
+    In einem $\vec B_{\ir ext}$ wird die magnet. Energie von $e^-$ mit Spin in Richtung von $\vec B_{\ir ext}$ um $\mu_B\mu_0H$ abgesenkt, die Energie der antiparallelen $e^-$ um das gleiche angehoben. 
+    Energien der $e^-$ sind um $\delta n=2\mu_B\mu_0 H$ gegeneinander verschoben. Freie Zustände werden durch umklappen von $\mu_BB\frac{1}{2}D(E_F)$ antiparalleler $e^-$ pro Vol. ausgeglichen. 
+    Praktisch temperaturabhängig\\
+    \parbox{2.2cm}{ $\chi_{\ir para,le}^{\ir m} = \frac{3}{2} \frac{n\mu_0\mu_{\ir B}^2}{k_{\ir B} T_{\ir F}}$
+
+        $\chi_{\ir dia,le}^{\ir m} = - \frac{1}{3} \chi_{\ir para,le}^{\ir m}$} $\Bigg\} \chi_{\ir le}^{\ir m} = \chi_{\ir para,le}^{\ir m} + \chi_{\ir dia,le}^{\ir m} = \frac{n\mu_0\mu_{\ir B}^2}{k_{\ir B} T_{\ir F}}$
+
+    (mit $n = \frac{\text{freie } e}{V{\ir ez}}$)
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsection*{Ferromagnetismus ($\mu_r \gg 1$) $\uparrow\uparrow\uparrow\uparrow$}
+    Ausrichtung der elementaren Dipolmomente im Gitter. Wirkung nur bis Curie-Temp. \\
+    $E_A = -\mu_0 \int_{V_{Ww}} \vec H_G \vec H_A \diff V$ \\
+
+    Curie-Weiss-Gesetz: $\chi^{\ir m} = \frac{C}{T - T_C}$ mit $T_C = \frac{E_{\ir F}}{k_{\ir b}} = \frac{\mu_0\mu}{B_a}$ \\ 
+    Curie-Temp.: $T_C=\frac{ng^2J(J+1)\mu_B^2\mu_0\lambda}{3k_B}=C\lambda$
+
+    Hystereseverluste $w_v = \oint B \diff H$
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsection*{Antimagnetismus $\uparrow\downarrow\uparrow\downarrow\uparrow\downarrow$}
+    gekoppelte, antiparallele Ausrichtung, keine Magnetisierung.
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsection*{Ferrimagnetismus $\Uparrow\downarrow\Uparrow\downarrow\Uparrow\downarrow$}
+    Beträge der magnetischen Momente $\Uparrow$, $\downarrow$ sind unterschiedlich. Hohe Magnetisierung, aber schlechter Leiter. \\
+    $\vec m = I A$ ist antiparallel zu $\vec L$
+\end{sectionbox}
