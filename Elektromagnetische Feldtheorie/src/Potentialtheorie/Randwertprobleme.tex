@@ -87,9 +87,10 @@ $G(\vec r, \vec r') = \sum \limits_{n_1, n_2 , n_3 \in \mathbb N} b_{n_1 n_2 n_3
 Konstruktion eines Ersatzproblems durch Spiegelung der negierten Ladung an einer ebenen leitenden Randfläche\\
 %TODO S.63 Bild
 \begin{align*}
-      G_{\text{Halb}}(\vec r, \vec r_0) = \frac{1}{4 \pi \varepsilon} \left( \frac{1}{\norm{\vec r - \vec r_0}} - \frac{1}{\norm{\vec r - \vec r_0^*}}\right)
+      G_{\text{Halb}}(\vec r, \vec r') = \frac{1}{4 \pi \varepsilon} \left( \frac{1}{\norm{\vec r - \vec r'}} - \frac{1}{\norm{\vec r - \vec r'^*}}\right)
 \end{align*}
-analog für Winkelräume. Eventuell müssen die gespiegelten Ladungen wieder gespiegelt werden (möglicherweise unendlich oft), bis sich alles ausgleicht.
+Mit $\vec r'$: Position der Ladung, $\vec r'^*$: Position der gespiegelten Ladung. 
+Eventuell müssen die gespiegelten Ladungen wieder gespiegelt werden (möglicherweise unendlich oft), bis sich alles ausgleicht.
 
 \subsection*{Multipolentwicklung}
 Coulomb-Integral: $\Phi(\vec r) = \int_{\R^3} G_{\ir vac}(\vec r, \vec r')\rho(\vec r') \diff^3 \vec r' = \frac{1}{4\pi\varepsilon_0}\int_{\R^3}  \frac{\rho(\vec r)}{\abs{\vec r - \vec r'}}\diff v'$\\
