@@ -41,9 +41,9 @@ Besetzungswahrscheinlichkeitsdichte für Elektronen im Gleichgewicht bei einem b
 \begin{sectionbox}
     \begin{emphbox}
         \begin{equation*}
-            f(E,T) = \left[\exp\left(\frac{E-E_F}{k_BT}\right) + 1\right]^{-1} \approx \exp\left(-\frac{E-E_F}{k_BT}\right)
+            f(E,T) = \left[\exp\left(\frac{E-E_F}{k_BT}\right) + 1\right]^{-1} \approx \underbrace{\exp\left(-\frac{E-E_F}{k_BT}\right)}_{E-E_F \gg k_BT}
         \end{equation*}
-        für $E-E_F \gg k_BT$
+        Die Approximation ist die Boltzmann-Verteilung (verwendet bei Halbleitern)
     \end{emphbox}
 
     \subsubsection{Elektronendichte}

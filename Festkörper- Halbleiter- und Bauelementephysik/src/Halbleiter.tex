@@ -1,0 +1,69 @@
+\subsection{Grundlagen}
+
+\begin{sectionbox}
+    \subsubsection{Materialien}
+    \begin{description}
+        \item[direkte Halbleiter] Minimum des Leitungsbandes direkt oberhalb des Valenzbandes im Bandstrukturdiagram.
+              Energie richtungsunabhängig $\Rightarrow m_n^*$ reicht zur Beschreibung: $E_n = E_L + \frac{\hbar^2}{k^2}{2m_n^*}$ (Kugeln)
+        \item[indirekte Halbleiter] Minimun des Leitungsbandes verschoben gegenüber dem Maximum des Valenzbandes.
+              Energie richtungsabhängig $\Rightarrow$ longitudinale $m_{n,l}^*$ und transversale Masse $m_{n,t}^* \Rightarrow E_n=E_L + \hbar^2\left[\frac{k_1^2+k_2^2}{2m_{n,t}^*} + \frac{k_3^2}{2m_{n,l}^*}\right]$ (Ellipsoide)
+        \item[intrinsischer Halbleiter] undotierter Halbleiter. Ladungsträger durch therm. Anregung generiert (Valenzband gefüllt, Leitungsband leer) \\
+              $E_F=E_i = \frac{E_V+E_L}{2}+\frac{k_BT}{2}\ln\left(\frac{N_V^*}{N_L^*}\right)$ (intrin. Fermin.) \\
+              $n_i^2=p_i^2=np$
+    \end{description}
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsubsection{Generation}
+    Durch energetische Anregung wird ein Elektron vom Valenzband ins Leitungsband gebracht.
+    Es entsteht ein Elektron im Leitungsband und ein Loch im Valenzband
+
+    \subsubsection{Rekombination}
+    Elektron aus Leitungsband fällt durch Energieabgabe zurück ins Valenzband und rekombiniert mit einem Loch im Valenzband
+
+    \subsubsection*{Kontinuitätsgleichungen}
+    $\frac{dn}{dt} = G-R+\frac{1}{eA}\frac{\partial I_n}{\partial x} \quad \frac{dp}{dt} = G-R-\frac{1}{eA}\frac{\partial I_p}{\partial x}$
+\end{sectionbox}
+
+\subsection{Dichteverteilungen}
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}ll@{}}
+    \ctrule
+    \textbf{Leitungsband} & \textbf{Valenzband}\\ \cmrule
+    Elektronendichte & Löcherdichte\\
+    $n = \int\limits_{E_{\ir L}}^\infty D_{\ir L} f_e \diff E$ & $p = \int\limits_{-\infty}^{E_{\ir V}} D_{\ir V} \underbrace{(1-f_e)}_{f_h} \diff E$\\[2em]
+    Zustandsdichte (im Leitungsband)  & Zustandsdichte (Im Valenzband) \\
+    $D_{\ir L} = \frac{(2 m_n^*)^{3/2}}{2 \pi^2 \hbar^3} \sqrt{E-E_{\ir L}}$ & $D_{\ir V} = \frac{(2 m_p^*)^{3/2}}{2 \pi^2 \hbar^3} \sqrt{E_{\ir V} - E}$\\[2em]
+    Effektive Zustandsdichte & Effektive Zustandsdichte\\
+    $N^*_{\ir L} = 2 \left( \frac{m_n^* k_{\ir B} T}{2 \pi \hbar^2}\right)^{3/2}$ & $N^*_{\ir V} = 2 \left( \frac{m_p^* k_{\ir B} T}{2 \pi \hbar^2}\right)^{3/2}$\\
+    $n = N^*_{\ir L} \exp\left(-\frac{E_{\ir L} - E_{\ir F}}{k_{\ir B}T}\right)$ & $p = N^*_{\ir V} \exp\left(-\frac{E_{\ir F} - E_{\ir V}}{k_{\ir B}T}\right)$ \\
+    \cbrule
+\end{tabular*}
+
+\begin{sectionbox}
+    \subsubsection{Diffusionsströme}
+    Entstehen aufgrund unterschiedlicher Ladungsträgerdichten in verbundenen Bereichen \\
+    $j_{\text{diff,\textcolor{red}{n}\textcolor{green}{p}}} = \textcolor{green}{-}eD_{\textcolor{red}{n}\textcolor{green}{p}}\frac{\partial \textcolor{red}{n}\textcolor{green}{p}}{\partial x} \quad D_{\textcolor{red}{n}\textcolor{green}{p}}=k_BT\frac{\mu_{\textcolor{red}{n}\textcolor{green}{p}}}{e}$ Diffusionskoeffizient
+
+    \subsubsection{Driftströme}
+    Ströme aufgrund eines $\vec E$-Feldes \\
+    $\vec j_{\text{drift,\textcolor{red}{n}\textcolor{green}{p}}} = \textcolor{red}{-}e\textcolor{red}{n}\textcolor{green}{p}\vec v_{\text{drift,\textcolor{red}{n}\textcolor{green}{p}}}=e\textcolor{red}{n}\textcolor{green}{p}\mu_{\textcolor{red}{n}\textcolor{green}{p}}\vec E=\sigma_{\textcolor{red}{n}\textcolor{green}{p}}\vec E$
+
+    \paragraph{Gesamt-Leitfähigkeit} $\sigma = e(n\mu_n + p\mu_p)=\frac{1}{\rho}$
+\end{sectionbox}
+
+\subsection{Dotierung}
+\begin{description}
+    \item[Donator $\rightarrow$ n-Halbleiter] Stoff, welcher mehr Elektronen abgeben kann (z.B. Phosphor mit 5 VE). $E_F$ geht nächer zum Leitungsband
+    \item[Akzeptor $\rightarrow$ p-Halbleiter] Stoff, welcher weniger Elektronen abgeben kann (z.B. Bor mit 3 VE). $E_F$ geht näher zum Valenzband
+\end{description}
+
+\begin{sectionbox}
+    \subsubsection{Ladungskonzentrationen}
+    \textbf{Dotierstoffkonzentration} $N_D$ für Donatoren udn $N_A$ für Akzeptoren. \\
+    
+    \paragraph{Fermi-Energie} Bei vollständiger Ionisierung: $n\approx N_D$ bzw. $p\approx N_A \Rightarrow E_F = $ \\
+    \begin{tabular*}{\columnwidth}{ll}
+        Donatoren & Akzeptoren \\
+        $\displaystyle E_L-k_BT\ln\left(\frac{N_L}{N_D}\right)$ & $\displaystyle E_V+k_BT\ln\left(\frac{N_V}{N_A}\right)$
+    \end{tabular*}
+\end{sectionbox}
