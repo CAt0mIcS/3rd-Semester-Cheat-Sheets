@@ -59,26 +59,3 @@
     TODO: Formel genauer + extra im Zeitbereich, dirac dimensionslos \\
     Periode muss genau $NT_s$ sein
 \end{sectionbox}
-
-\subsection{Diskrete Fourierreihe}
-\begin{sectionbox}
-    \begin{tabular*}{\columnwidth}{lcl}
-        $t$ & $\rightarrow$ & $n\Delta T_s$ \\
-        $\tilde x(nT_s)$ & $\rightarrow$ & $\tilde x[n]$ \\
-        $\diff t$ & $\rightarrow$ & $\Delta T_s$ \\
-        $T_0$ & $\rightarrow$ & $N\Delta T_s$ \\
-    \end{tabular*}
-    \begin{emphbox}
-        \begin{align*}
-             & \tilde X[k]=\frac{1}{NT_s}\sum_{n=0}^{N-1}\tilde x[n]e^{-j\frac{2\pi kn}{N}}T_s & \text{Analyse}  \\
-             & \tilde x[n] = \sum_{k=0}^{N-1}\tilde X[k]e^{j\frac{2\pi kn}{N}}                 & \text{Synthese}
-        \end{align*}
-    \end{emphbox}
-
-    Signal muss periodisch in $T_0$ sein bzw. Menge an Samples so gewählt werden. Sonst Leakage-Effekt
-
-    \subsubsection{Eigenschaften}
-    \begin{itemize}
-        \item $\tilde X[k + N] = \tilde X[k]$
-    \end{itemize}
-\end{sectionbox}

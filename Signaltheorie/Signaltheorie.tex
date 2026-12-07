@@ -14,6 +14,10 @@ urlcolor=col_link,
 citecolor=col_link,
 }
 
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+% Zusätzlicher Abstand über/unter großen Formeln (Integrale, Summen)
+\newcommand{\gap}{\rule[-3.2ex]{0pt}{8ex}}
 
 
 \begin{document}
@@ -33,6 +37,16 @@ citecolor=col_link,
 
 \section{Fouriertransformation}
 \input{src/Fourier/Fouriertransformation.tex}
+
+\columnbreak
+
+\section{Diskrete Fourier}
+\input{src/Fourier/Diskrete Fourier.tex}
+
+\columnbreak
+
+\section{Laplace-Transformation}
+\input{src/Laplace.tex}
 
 \pagebreak
 

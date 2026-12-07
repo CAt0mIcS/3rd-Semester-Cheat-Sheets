@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,landscape,margin=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{upquote} % gerade Anführungszeichen in \texttt
+
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+% Zusätzlicher Abstand über/unter großen Formeln (Integrale, Summen)
+\newcommand{\gap}{\rule[-3.2ex]{0pt}{8ex}}
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabularx}{\linewidth}{@{}P{2.6cm} C C P{3.1cm} >{\raggedright\arraybackslash}p{4.7cm}@{}}
+\toprule
+\textbf{Operation} &
+\textbf{Mathematisch (kontinuierlich)} &
+\textbf{Was MATLAB berechnet} &
+\textbf{Skalierung} &
+\textbf{MATLAB-Code} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Numerisch (DFT/FFT)} \quad
+  $t_n = nT_s,\; f_k = k\,\Delta f,\; \Delta f = \frac{f_s}{N}
+  \;\Rightarrow\; \Delta f\, T_s = \frac{1}{N}$} \\
+\addlinespace[2pt]
+FT (Analyse) &
+\gap$\displaystyle X(f)=\int_{-\infty}^{\infty} x(t)\,e^{-j2\pi f t}\,\mathrm{d}t$ &
+$\displaystyle \texttt{fft}:\; X[k]=\sum_{n=0}^{N-1} x[n]\,e^{-j\frac{2\pi kn}{N}}$ &
+$\cdot\, T_s$ \newline {\footnotesize ($\mathrm{d}t \to T_s$)} &
+\texttt{X = Ts*fft(x)} \\
+\addlinespace[2pt]
+Inverse FT (Synthese) &
+\gap$\displaystyle x(t)=\int_{-\infty}^{\infty} X(f)\,e^{j2\pi f t}\,\mathrm{d}f$ &
+$\displaystyle \texttt{ifft}:\; x[n]=\frac{1}{N}\sum_{k=0}^{N-1} X[k]\,e^{j\frac{2\pi kn}{N}}$ &
+$\cdot\, N\,\Delta f = f_s$ \newline {\footnotesize ($\tfrac1N$ rückgängig, $\mathrm{d}f \to \Delta f$)} &
+\texttt{x = N*df*ifft(X)} \newline \texttt{\% = fs*ifft(X)} \\
+\addlinespace[2pt]
+FR-Koeffizienten &
+\gap$\displaystyle c_k=\frac{1}{T_0}\int_{0}^{T_0} x(t)\,e^{-j2\pi k f_0 t}\,\mathrm{d}t$ &
+$\displaystyle \texttt{fft}:\; X[k]=\sum_{n=0}^{N-1} x[n]\,e^{-j\frac{2\pi kn}{N}}$ &
+$\cdot\, \dfrac{T_s}{T_0} = \dfrac{1}{N}$ &
+\texttt{c = fft(x)/N} \\
+\addlinespace[2pt]
+FR-Synthese &
+\gap$\displaystyle x(t)=\sum_{k} c_k\,e^{j2\pi k f_0 t}$ &
+$\displaystyle \texttt{ifft}:\; x[n]=\frac{1}{N}\sum_{k=0}^{N-1} X[k]\,e^{j\frac{2\pi kn}{N}}$ &
+$\cdot\, N$ \newline {\footnotesize (Summe, kein $\mathrm{d}f$)} &
+\texttt{x = N*ifft(c)} \\
+\addlinespace[2pt]
+Filterung (LTI) &
+\gap$\displaystyle y(t)=\mathcal{F}^{-1}\{H(f)\,X(f)\}$ &
+$\texttt{ifft}\big(H[k]\cdot\texttt{fft}(x)\big)$ &
+keine \newline {\footnotesize ($T_s\cdot f_s = 1$)} &
+\texttt{y = ifft(H.*fft(x))} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{1ex}
+\begin{minipage}{\linewidth}\footnotesize
+\textbf{Hinweise:}
+(1) \texttt{ifft} erwartet $X[k]$ bei $f = 0,\Delta f,\dots,\tfrac{f_s}{2}-\Delta f,\,-\tfrac{f_s}{2},\dots,-\Delta f$
+(also \emph{nicht} \texttt{fftshift}-zentriert; ggf.\ \texttt{ifftshift} verwenden).
+(2) Alternativ zu \texttt{subs} bei \texttt{fourier}/\texttt{ifourier}:
+\texttt{sympref('FourierParameters',[1 -2*pi])} stellt MATLAB direkt auf die $f$-Konvention um.
+(3) Einheitencheck: $[X(f)] = \mathrm{V}/\mathrm{Hz}$, $[\texttt{ifft}(X)] = \mathrm{V}/\mathrm{Hz}$,
+$\cdot f_s\,[\mathrm{Hz}] \Rightarrow \mathrm{V}$ \checkmark
+\end{minipage}
+\end{table}
+
+\end{document}

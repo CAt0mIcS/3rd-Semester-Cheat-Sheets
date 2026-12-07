@@ -1,0 +1,78 @@
+\subsection{Diskrete Fourierreihe}
+Zeit- und periodisch frequenzdiskret
+\begin{sectionbox}
+    \begin{tabular*}{\columnwidth}{lcl}
+        $t$ & $\rightarrow$ & $n T_s$ \\
+        $f$ & $\rightarrow$ & $k\Delta f$ \\
+        $\tilde x(nT_s)$ & $\rightarrow$ & $\tilde x[n]$ \\
+        $\diff t$ & $\rightarrow$ & $ T_s$ \\
+        $T_0$ & $\rightarrow$ & $N T_s$ \\
+    \end{tabular*}
+    \begin{emphbox}
+        \begin{align*}
+             & \tilde X[k]=\frac{1}{NT_s}\sum_{n=0}^{N-1}\tilde x[n]e^{-j\frac{2\pi kn}{N}}T_s & \text{Analyse}  \\
+             & \tilde x[n] = \sum_{k=0}^{N-1}\tilde X[k]e^{j\frac{2\pi kn}{N}}                 & \text{Synthese}
+        \end{align*}
+    \end{emphbox}
+    Parseval'sche Theorem gilt \\
+
+    Analysezeitfenster $N T_s$ muss ein ganzzahliges Vielfaches der Periode des Signals sein, sonst verteilt sich die Signalenergie über mehrere Frequenzbins $\rightarrow$ Leakage-Effekt. \\
+    \paragraph{Lösung: Fensterung} Fensterfunktion mit Signal multipliziert. Spektrumsamplitude muss mit Fläche des Fenstersignals korrigiert werden (TODO: Matlab)
+
+    \subsubsection{Eigenschaften}
+    \begin{itemize}
+        \item $\tilde X[k + N] = \tilde X[k]$
+    \end{itemize}
+\end{sectionbox}
+
+\subsection{Diskrete Fouriertransformation}
+finit (Beschränkung auf bestimmte Zeitdauer $\rightarrow$ evtl. Abschneidefehler), zeit- und frequenzdiskret.
+\begin{sectionbox}
+    \begin{emphbox}
+        \begin{align*}
+             & X[k]=\sum_{n=0}^{N-1}x[n]e^{-j\frac{2\pi kn}{N}}               & \text{Analyse}  \\
+             & x[n] = \frac{1}{N} \sum_{k=0}^{N-1} X[k]e^{j\frac{2\pi kn}{N}} & \text{Synthese}
+        \end{align*}
+    \end{emphbox}
+    Parseval'sche Theorem gilt nur durch Umskalierung
+\end{sectionbox}
+
+\subsection{Zeitdiskrete Fouriertransformation}
+Nur die Zeit wird bei unendl. langem Signal diskretisiert ($\rightarrow$ keine Abschneidefehler), Frequenz kontinuierlich.
+\begin{sectionbox}
+    \begin{description}
+        \item[Zeitnormierung] $n=\frac{t}{T_s}$
+        \item[Frequenznormierung] $\Omega = \omega T_s$. $\Omega=\pi$ entspricht Nyquist-Frequenz $\frac{\omega_s}{2}$ bzw. $\frac{f_s}{2}$
+        \item[Ableitungen] $\frac{dy(t)}{dt} \rightarrow \frac{\Delta y(t)}{\Delta t} \rightarrow \frac{y(t+T_s) - y(t)}{T_s}$
+        \item[Stabilität] Stabil für $T_s > 2\tau$ mit $\tau$: Zeitkonstante des Systems
+    \end{description}
+    \begin{emphbox}
+        \begin{align*}
+            X(\Omega) & = \sum_{n=-\infty}^{\infty}x[n]e^{-j\Omega n}               & \text{Analyse}  \\
+            x[n]      & = \frac{1}{2\pi}\int_0^{2\pi}X(\Omega)e^{j\Omega n} d\Omega & \text{Synthese}
+        \end{align*}
+    \end{emphbox}
+    TODO: Bsp. 7.1
+    \paragraph{Periodisch} $X(\Omega) = X(\Omega + 2\pi)$
+
+    \subsubsection{Parseval}
+    \begin{equation*}
+        E_x = \sum_{n=-\infty}^{\infty}|x[n]|^2 = \frac{1}{2\pi}\int_0^{2\pi}|X(\Omega)|^2d\Omega
+    \end{equation*}
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsubsection{Lineare Differenzengleichungen}
+    \begin{description}
+        \item[1. Ordnung] Es existieren nur Glieder in $y[n]$ oder $y[n-1]$
+        \item[2. Ordnung] Es existieren nur glieder in $y[n]$, $y[n-1]$, oder $y[n-2]$
+    \end{description}
+
+    \begin{equation*}
+        \sum_{i=0}^N a_iy[n-i]=\sum_{m=0}^M b_mx[n-m]
+    \end{equation*}
+    Ergibt mit ZDFT
+    \begin{equation*}
+        Y(\Omega)\sum_{l=0}^N a_le^{-j\Omega l} = X(\Omega) \sum_{m=0}^M b_me^{-j\Omega m}
+    \end{equation*}
+\end{sectionbox}
