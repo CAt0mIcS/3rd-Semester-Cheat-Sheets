@@ -1,6 +1,6 @@
 \begin{description}
-    \item[gedächtnislos] Verteilung ist gedächtnislos, wenn (TODO: Genauer) \\ 
-    $P(\{X > k + n\} | \{X > n\})=P(\{X>k\})$
+    \item[gedächtnislos] Verteilung ist gedächtnislos, wenn (TODO: Genauer) \\
+          $P(\{X > k + n\} | \{X > n\})=P(\{X>k\})$
 \end{description}
 
 \subsection{Diskrete Verteilungen}
@@ -13,7 +13,10 @@
             1-p & k=0
         \end{cases}
     \end{equation*}
-    $\E[X] = p$
+    \begin{center}
+        $\E[X] = p \qquad \Var[X] = p(1-p)$ \\
+        $G_X(z) = pz + 1 - p \qquad \varphi_X(\omega) = (1-p)+pe^{j\omega}$
+    \end{center}
 \end{sectionbox}
 
 \begin{sectionbox}
@@ -27,11 +30,14 @@
         \end{cases}
     \end{equation*}
 
-    $\E[X] = np$
+    \begin{center}
+        $\E[X] = np \qquad \Var[X] = np(1-p)$ \\
+        $G_X(z) = (pz+1-p)^n \qquad \varphi_X(\omega) = \left((1-p)+pe^{j\omega}\right)^n$
+    \end{center}
 
     \textbf{Berechnung des Binomialkoeffizienten}
     \begin{equation*}
-        \vect{10 \\ 4} = \frac{10\cdot 9 \cdot 8\cdot 7}{1\cdot 2\cdot 3\cdot 4}
+        \vect{n \\ k} = \frac{n!}{k!(n-k)!} \qquad \vect{10 \\ 4} = \frac{10\cdot 9 \cdot 8\cdot 7}{1\cdot 2\cdot 3\cdot 4}
     \end{equation*}
 \end{sectionbox}
 
@@ -45,7 +51,10 @@
         \end{cases}
     \end{equation*}
 
-    $\E[X]=\lambda$
+    \begin{center}
+        $\E[X]=\lambda \qquad \Var[X] = \lambda$ \\
+        $G_X(z) = e^{\lambda(z-1)} \qquad \varphi_X(\omega) = \exp\left(\lambda\left(e^{j\omega}-1\right)\right)$
+    \end{center}
 \end{sectionbox}
 
 \begin{sectionbox}
@@ -54,11 +63,23 @@
     \begin{equation*}
         P(\{X=k\})=(1-p)^{k-1}p \quad P(\{X > k\})=(1-p)^k
     \end{equation*}
+    \begin{center}
+        $\E[X] = \frac{1}{p} \qquad \Var[X] = \frac{1-p}{p^2}$ \\
+        $G_X(z) = \frac{pz}{1-z+pz} \qquad \varphi_X(\omega) = \frac{pe^{j\omega}}{1-(1-p)e^{j\omega}}$
+    \end{center}
 \end{sectionbox}
 
 \subsection{Stetige Verteilungen}
-\subsubsection{Gleichverteilung}
-$\E[X] = \frac{a+b}{2}$ mit $f_X(x) = \frac{1}{b-a}, \; x\in[a,b]$
+\begin{sectionbox}
+    \subsubsection{Gleichverteilung}
+    \begin{equation*}
+        f_X(x) = \frac{1}{b-a}, \qquad x\in[a,b]
+    \end{equation*}
+    \begin{center}
+        $\E[X] = \frac{a+b}{2} \qquad \Var[X] = \frac{(b-a)^2}{12}$ \\
+        $\varphi_X(\omega) = \frac{e^{j\omega b} - e^{j\omega a}}{j\omega(b-a)}$
+    \end{center}
+\end{sectionbox}
 
 \begin{sectionbox}
     \subsubsection{Exponentialverteilung - gedächtnislos}
@@ -69,7 +90,10 @@ $\E[X] = \frac{a+b}{2}$ mit $f_X(x) = \frac{1}{b-a}, \; x\in[a,b]$
             0                      & t < 0
         \end{cases}
     \end{equation*}
-    $\E[X] = \frac{1}{\lambda}$
+    \begin{center}
+        $\E[X] = \frac{1}{\lambda} \qquad \Var[X] = \frac{1}{\lambda^2}$ \\
+        $\varphi_X(\omega) = \frac{\lambda}{\lambda - j\omega}$
+    \end{center}
 \end{sectionbox}
 
 \begin{sectionbox}
@@ -78,6 +102,10 @@ $\E[X] = \frac{a+b}{2}$ mit $f_X(x) = \frac{1}{b-a}, \; x\in[a,b]$
         f_X(x) = \frac{1}{\sqrt{2\pi}\sigma_X}e^{-\frac{(x-\mu_X)^2}{2\sigma_X^2}}
     \end{equation*}
     Symmetrisch um den Erwartungswert $\mu_X$ mit Maximum dort
+
+    \begin{center}
+        $\varphi_X(\omega) = \exp\left(j\omega\mu_X - \frac{\omega^2\sigma_X^2}{2}\right)$
+    \end{center}
 \end{sectionbox}
 
 \begin{sectionbox}

@@ -1,12 +1,17 @@
 \begin{sectionbox}
     \subsubsection{Korrelation}
-    Man sagt, dass $\E[XY]$ die \textbf{Korrelation} von $X$ und $Y$ ist.
+    Man sagt, dass $r_{XY}=\E[XY]$ die \textbf{Korrelation} von $X$ und $Y$ ist.
     $X,Y$ sind unkorreliert, g.d.w $\E[XY]=\E[X]\E[Y] \Leftrightarrow \Cov[X,Y]=0$ \\
     \begin{tabular*}{\linewidth}{ll}
         $X,Y$ sto. unabh. & $\Rightarrow \Cov[X,Y]=0$ \\
-        & $\Rightarrow \E[X,Y]=\E[X]\E[Y]$
+        & $\Rightarrow \E[XY]=\E[X]\E[Y]$
     \end{tabular*}
     Die Umkehrungen gelten nicht!
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsubsection{Orthogonalität}
+    $X,Y$ orthogonal, wenn $\E[XY]=0$
 \end{sectionbox}
 
 \subsection{Erwartungwert}
@@ -79,7 +84,7 @@ Streuung um den Erwartungswert. Mittlere quadratische Abweichung um den Erwartun
         \textsl{Finde $a$, $b$, sodass der Erwartungswert des mittleren quadratischen Fehlers (mean squared error) minimal wird}
         \begin{align*}
              & MSE(a,b) = \E\left[(Y-\hat Y)^2\right]=         \\
-             & \E[Y^2]-2a\E[XY]-2b\E[Y]+a^2E[X^2]+2ab\E[X]+b^2
+             & \E\left[Y^2\right]-2a\E[XY]-2b\E[Y]+a^2E\left[X^2\right]+2ab\E[X]+b^2
         \end{align*}
     \end{emphbox}
 
@@ -98,7 +103,73 @@ Streuung um den Erwartungswert. Mittlere quadratische Abweichung um den Erwartun
     \subsubsection{Normalisieren einer ZV}
     Multiplikation mit Faktor $\alpha$, sodass $\Var[\alpha X]=1$
     \begin{equation*}
-        X^{(N)} = \frac{X}{\sqrt{\Var[X]}}
+        X^{(N)} = \frac{X-\E[X]}{\sqrt{\Var[X]}}
     \end{equation*}
+\end{sectionbox}
+
+\subsection{Funktionen}
+\begin{sectionbox}
+    \subsubsection{Wahrscheinlichkeitserzeugende Funktion}
+    \begin{emphbox}
+        für diskrete, nichtneg. ZVs $X$. Wie eine Transformation
+        \begin{equation*}
+            G_X(z) = \E\left[z^X\right]=\sum_{k=0}^\infty z^k p_X(k)
+        \end{equation*}
+    \end{emphbox}
+
+    \textbf{Eigenschaften}
+    \begin{itemize}
+        \item Inverse Transformation \begin{equation*}
+                  p_X(k) = \left.\frac{1}{k!}\frac{d^kG_X(z)}{dz^k}\right|_{z=0}
+              \end{equation*}
+        \item \begin{equation*}
+                  \E[X] = \left.\frac{dG_X(z)}{dz}\right|_{z=1}
+              \end{equation*}
+        \item \begin{equation*}
+                  \Var[X] = \left.\frac{d^2G_X(z)}{dz^2}\right|_{z=1}-\E[X]^2+\E[X]
+              \end{equation*}
+        \item $S=X+Y$ sto. unabh.: $G_S(z)=\E[z^X]\E[z^Y]=G_X(z)G_Y(z)$
+    \end{itemize}
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsubsection{Momentenerzeugende Funktion}
+    \begin{emphbox}
+        \begin{equation*}
+            M_X(s)=\E\left[e^{sX}\right]
+        \end{equation*}
+        mit $X$ bel. und $s$ so, dass es konvergiert
+    \end{emphbox}
+
+    \paragraph{k-te Moment von $X$} $\E[X^k]$. 1. Moment ist EW, 2. Moment minus 1. Moment quadrat ist Varianz
+
+    \textbf{Eigenschaften}
+    \begin{itemize}
+        \item \begin{equation*}
+                  M_X(s)=\E\left[\sum_{k=0}^\infty \frac{s^kX^k}{k!}\right]=\sum_{k=0}^\infty \frac{s^k}{k!}\E\left[X^k\right]
+              \end{equation*}
+        \item \begin{equation*}
+                E\left[X^k\right] = \left.\frac{d^kM_X(s)}{ds^k}\right|_{s=0}
+            \end{equation*}
+    \end{itemize}
+\end{sectionbox}
+
+
+\begin{sectionbox}
+    \subsubsection{Charakteristische Funktion}
+    \begin{emphbox}
+        \begin{equation*}
+            \varphi_X(\omega) = \E\left[e^{j\omega X}\right] \overset{\text{stetig}}{=} \int_{-\infty}^\infty e^{j\omega x}f_X(x)dx
+        \end{equation*}
+        mit bel. $X$. Fouriertransformation.
+    \end{emphbox}
+
+    \textbf{Eigenschaften}
+    \begin{itemize}
+        \item \begin{equation*}
+                \E\left[X^k\right] = \left.\frac{1}{j^k} \frac{d^k\varphi_X(s)}{d\omega^k}\right|_{\omega=0}
+            \end{equation*}
+        \item $S=X+Y$ sto. unabh.: $\varphi_S(\omega) = \varphi_X(\omega)\varphi_Y(\omega)$
+    \end{itemize}
 \end{sectionbox}
 
