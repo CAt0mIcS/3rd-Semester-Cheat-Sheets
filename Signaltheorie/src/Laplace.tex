@@ -1,13 +1,21 @@
 \begin{emphbox}
     \begin{align*}
-        \mathcal L[x(t)] & = \mathcal F[x(t)e^{-\sigma t}] = \int_{-\infty}^\infty x(t)e^{-(\overbrace{\sigma + j\omega}^{=s}) t} dt \\
-        \mathcal L^{-1}[X(s)]
+        \mathcal L[x(t)]      & = \mathcal F[x(t)e^{-\sigma t}] = \int_{-\infty}^\infty x(t)e^{-(\overbrace{\sigma + j\omega}^{=s}) t} dt \\
+        \mathcal L^{-1}[X(s)] & = \frac{1}{2\pi j}\int_{\sigma_0 -j\infty}^{\sigma_0+j\infty} X(s)e^{st}ds
     \end{align*}
     Existiert, falls $x$ stückw. stetig und $|x(t)|\le Ce^{\sigma t} \; \forall t > 0, C>0$
 \end{emphbox}
 
+\subsection{Eigenschaften}
+\begin{description}
+    \item[Eindeutigkeit] Originalfunktionen unterscheiden sich nur in Nullfunktion (endl. viele Unterschiede), falls inverse LT über $\sigma_0$: Konvergenzbereich integriert (TODO)
+    \item[Residuensatz] Funktioniert immer \\
+          $\operatorname{Res}\left.{f(z)}\right|_{z=z_0}=\frac{1}{2\pi j}\oint_W f(z)dz = c_{-1}$ \\
+          Umfasst der pos. Umlaufsinn geschlossene (TODO: Satz 3.4, 3.8)
+\end{description}
+
 \subsection{Pol-Nullstellendiagramm}
-TODO: Img
+TODO: Img und verschiedene Fälle aus PN-Diagramm zu Zeitfunktion
 \begin{sectionbox}
     $\circ$: Nullstelle (des Zählers der LT), $\times$: Polstelle (Nullstelle des Nenners der LT). \\
 

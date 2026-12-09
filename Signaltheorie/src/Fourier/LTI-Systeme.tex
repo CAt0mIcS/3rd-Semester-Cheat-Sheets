@@ -10,6 +10,19 @@ Ein System ist ein LTI-System (Linear, Time Invariant), wenn für beliebige Eing
     \item[kausal] Wert des Ausgangssignals hängt nur vom Eingangssignal ab $\Leftrightarrow h(t)=0 \, \forall t<0$. Es gibt nicht kausale LTI-Systeme
 \end{description}
 
+\begin{sectionbox}
+    \subsection{Stabilität}
+    \paragraph{Notwendige Bedingung} Alle Koeffizienten des charakteristischen Polynoms (Nenner der Übertragungsfunktion) müssen das gleiche Vorzeichen haben.
+    \begin{description}
+        \item[asymptotisch stabil] $\lim_{t\rightarrow \infty}h(t)=0$. Alle Pole in der linken Halbebene im PN-Diagramm.
+        \item[instabil] $\lim_{t\rightarrow\infty}=\infty$. Alle Polstellen in der rechten Halbebene im PN-Diagramm.
+        \item[grenzstabil] $\lim_{t\rightarrow\infty}=c$. Alle Polstellen sind auf der linken Halbebene und mind. eine auf der $j\omega$-Achse. (TODO: IMG)
+        \item[BIBO-stabil] Wenn es auf jede beschränkte Eingangsfunktion mit einer beschränkten Ausgangsfunktion antwortet
+    \end{description}
+
+    \subsubsection{Hurwitz-Kriterium und Determinante und Routh-Test (TODO)}
+\end{sectionbox}
+
 \subsection{Graphische Faltung}
 \begin{sectionbox}
     $t>0$ schiebt nach rechts! \\
