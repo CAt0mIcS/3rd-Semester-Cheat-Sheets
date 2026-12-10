@@ -6,18 +6,103 @@
     Existiert, falls $x$ stückw. stetig und $|x(t)|\le Ce^{\sigma t} \; \forall t > 0, C>0$
 \end{emphbox}
 
+\subsection{Inverse Laplacetransformation}
+\begin{sectionbox}
+    \subsubsection{Residuensatz}
+    Funktioniert immer, eignet sich bei (TODO).
+    Für $s=s_0 \,n$-fache Polstelle gilt
+    \begin{equation*}
+        \scalebox{0.9}{
+            $\left.\Res{X(s)e^{st}}\right|_{s=s_0}\left.\frac{1}{(n-1)!}\left[\frac{d^{n-1}}{ds^{n-1}}\left((s-s_0)^nX(s)e^{st}\right)\right]\right|_{s=s_0}$
+        }
+    \end{equation*}
+
+    Für $n$ verschieden Pole $s_k$ gilt \begin{equation*}
+        x(t) = \sum_{k=1}^{n} \left.\Res{X(s)e^{st}}\right|_{s=s_k}
+    \end{equation*}
+
+    \subsubsection{Reihenentwicklung}
+    Bei transzendenten Fkt. ($\sin,\cos,\arcsin$, ...) falls
+    \begin{itemize}
+        \item $x_k(t)$ absolut konvergent $\forall k$: $\int_0^\infty |x_k(t)|e^{-st}dt < C$ und
+        \item $\sum\int$ ebenfalls konvergiert
+    \end{itemize}
+    gilt
+    \begin{equation*}
+        X(s)=\sum_{k=1}^{\infty}X_k(s) \ILT x(t)=\sum_{k=1}^{\infty}x_k(t)
+    \end{equation*}
+
+    \textbf{Wichtige Reihen} \\
+    $\frac{1}{s^4+2s^2+1} = \frac{1}{s^4} - \frac{2}{s^6}+\frac{3}{s^8}-...$
+    \begin{equation*}
+        \sum_{k=1}^\infty a_ks^{-k} \ILT \sum_{k=1}^{\infty}a_k\frac{t^{k-1}}{(k-1)!}
+    \end{equation*}
+
+\end{sectionbox}
+
 \subsection{Eigenschaften}
-\begin{description}
-    \item[Eindeutigkeit] Originalfunktionen unterscheiden sich nur in Nullfunktion (endl. viele Unterschiede), falls inverse LT über $\sigma_0$: Konvergenzbereich integriert (TODO)
-    \item[Residuensatz] Funktioniert immer \\
-          $\operatorname{Res}\left.{f(z)}\right|_{z=z_0}=\frac{1}{2\pi j}\oint_W f(z)dz = c_{-1}$ \\
-          Umfasst der pos. Umlaufsinn geschlossene (TODO: Satz 3.4, 3.8)
-\end{description}
+\begin{sectionbox}
+    \subsubsection{Eindeutigkeit}
+    \begin{itemize}
+        \item Bildfkt. zweier Originalftk. stimmen für $\Re{s}>\sigma_0$ überein $\Rightarrow$ Originalfkt. unterscheiden sich nur in einer Nullfunktion
+        \item Bildfkt. zweier stetigen Originalfkt. stimmen in Halbebene überein $\Rightarrow$ Originalfkt. identisch
+    \end{itemize}
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsubsection{Konvergenzbereich}
+    \begin{itemize}
+        \item Der KB sind Streifen paralell zur $j\omega$-Achse
+        \item Der KB enthält keine Polstelle
+        \item Wenn $x(t)$ beidseitig begrenzt und $\in\mathbb L^1(\mathbb R)$ ist KB die ganze $s$-Ebene
+        \item Für $x(t)$ kausal und $\Re{s}=\sigma_0$ im KB $\Rightarrow$ Alle Werte $\sigma > \sigma_0$ auch im KB (rechts der rechtesten Polstelle)
+        \item Für $x(t)$ antikausal und $\Re{s}=\sigma_0$ im KB $\Rightarrow$ Alle Werte $\sigma < \sigma_0$ auch im KB (links der linkesten Polstelle)
+        \item Für $x(t)$ akausal und $\Re{s}=\sigma_0$ im KB $\Rightarrow$ KB ist ein Streifen, der $\sigma_0$ inkludiert
+    \end{itemize}
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsubsection{Rechenregeln}
+    \begin{itemize}
+        \item Faltung $(x_1*x_2)(t)=\int_0^tx_1(\tau)x_2(t-\tau)d\tau \LT X_1(s)X_2(s)$ (hier $x_i$ kausal)
+        \item $x(t+a)u(t+a) \LT e^{at}X(s)$
+        \item $x(at) \LT \frac{1}{a}X(\frac{s}{a})$
+        \item $x(t)e^{-at} \LT X(s+a)$
+        \item Endwertsatz: Falls der Limes der Zeitfunktion existiert und $\Re{s_p} \le 0$ (alle Pole in linker Halbebene) \begin{equation*}
+            \lim\limits_{t\rightarrow\infty} x(t) = \lim\limits_{s\rightarrow 0}sX(s)
+        \end{equation*}
+        \item Anfangswertsatz mit analogen Voraussetzungen wie Endwertsatz \begin{equation*}
+            \lim\limits_{t\rightarrow 0^+} x(t) = \lim\limits_{s\rightarrow\infty}sX(s)
+        \end{equation*}
+    \end{itemize}
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsubsection{Differentiation}
+    Im Zeitbereich:
+    \begin{align*}
+        f^{(m)}(s) & \LT s^mF(s) - s^{m-1}f(0^+) - s^{m-2}f'(0^+) \\
+                               & - ... - sf^{(m-2)}(0^+) - f^{(m-1)}(0^+)
+    \end{align*}
+
+    Im Frequenzbereich:
+    \begin{equation*}
+        (-1)^mt^mf(t) \LT F^{(m)}(s)
+    \end{equation*}
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsubsection{Integralsatz}
+    Im Zeitbereich:
+    \begin{equation*}
+        \int_0^t x(t')dt' \LT \frac{X(s)}{s}
+    \end{equation*}
+
+    Im Frequenzbereich:
+\end{sectionbox}
 
 \subsection{Pol-Nullstellendiagramm}
 TODO: Img und verschiedene Fälle aus PN-Diagramm zu Zeitfunktion
 \begin{sectionbox}
     $\circ$: Nullstelle (des Zählers der LT), $\times$: Polstelle (Nullstelle des Nenners der LT). \\
-
-    Für kausale Signale konvergiert die LT für $\Re{s} > \text{rechtesten Polstelle}$, für Signal von $-\infty$ bis $0$ andersrum
 \end{sectionbox}

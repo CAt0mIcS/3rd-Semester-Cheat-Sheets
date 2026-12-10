@@ -16,11 +16,38 @@ Ein System ist ein LTI-System (Linear, Time Invariant), wenn für beliebige Eing
     \begin{description}
         \item[asymptotisch stabil] $\lim_{t\rightarrow \infty}h(t)=0$. Alle Pole in der linken Halbebene im PN-Diagramm.
         \item[instabil] $\lim_{t\rightarrow\infty}=\infty$. Alle Polstellen in der rechten Halbebene im PN-Diagramm.
-        \item[grenzstabil] $\lim_{t\rightarrow\infty}=c$. Alle Polstellen sind auf der linken Halbebene und mind. eine auf der $j\omega$-Achse. (TODO: IMG)
+        \item[grenzstabil] $\lim_{t\rightarrow\infty}=c$. Alle Polstellen sind auf der linken Halbebene und mind. eine auf der $j\omega$-Achse.
         \item[BIBO-stabil] Wenn es auf jede beschränkte Eingangsfunktion mit einer beschränkten Ausgangsfunktion antwortet
     \end{description}
 
-    \subsubsection{Hurwitz-Kriterium und Determinante und Routh-Test (TODO)}
+    \subsubsection{Routh-Hurwitz-Kriterium}
+    Gegeben Nennerpolynom der Übertragungsfunktion $N(s) = 1s^4+6s^3+11s^2+6s+15$
+    \begin{enumerate}
+        \item Tabelle aufstellen. Koeffizienten zuerst bei $a_{11}$, dann $a_{21}$, dann $a_{12}$ usw. auftragen \begin{equation*}
+                  \begin{matrix}
+                      s^4 & \vline & 1                  & 6  & 15 \\
+                      s^3 & \vline & \textcolor{red}{6} & 11 & 0  \\
+                      s^2 & \vline                                \\
+                      s^1 & \vline                                \\
+                      s^1 & \vline
+                  \end{matrix}
+              \end{equation*}
+        \item Determinanten ausrechnen, z.B. für $s^2$-Zeile:
+        \item Man nimmt den Wert in der ersten Spalte über der $s^2$-Zeile ($6$). Dieser kommt in den Nenner unten
+        \item Man rechnet den Eintrag durch die Determinante der Matrix der ersten Spalte und der Spalte eins weiter rechts der jetzigen Position \begin{equation*}
+                  a_{31} = -\dfrac{\left|\begin{matrix} 1 & 6 \\ \textcolor{red}{6} & 11 \end{matrix}\right|}{\textcolor{red}{6}}=10 \qquad a_{32} = -\dfrac{\left|\begin{matrix} 1 & 6 \\ 15 & 0 \end{matrix}\right|}{\textcolor{red}{6}}=15
+              \end{equation*}
+        \item Dies wiederholt man für alle Zeilen, wobei die Determinante immer aus einer $2\times2$-Matrix darüber berechnet wird \begin{equation*}
+                  \begin{matrix}
+                      s^4 & \vline & 1                  & 6  & 15 \\
+                      s^3 & \vline & \textcolor{red}{6} & 11 & 0  \\
+                      s^2 & \vline & 10                 & 15 & 0  \\
+                      s^1 & \vline & -3                 & 0  & 0  \\
+                      s^1 & \vline & 15                 & 0  & 0
+                  \end{matrix}
+              \end{equation*}
+        \item Die Anzahl der Nullstellen in der rechten Halbebene entspricht der Anzahl der Vorzeichenwechsel in der ersten Spalte. Hier haben wir $2$ VZ-Wechsel $\Rightarrow$ instabil
+    \end{enumerate}
 \end{sectionbox}
 
 \subsection{Graphische Faltung}

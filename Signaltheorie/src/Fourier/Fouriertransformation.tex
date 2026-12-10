@@ -149,7 +149,10 @@ aperiodisch zeit- und frequenzkontinuierlich.
 
 
     \textbf{Rechtecksimpuls} \\
-    $X(\omega) = AT\sinc(\frac{\omega T}{2})$, Nullstellen bei $\omega = \frac{2\pi k}{T}$, Maximum bei $X(\omega = 0) = AT$ \\
+    \parbox{4cm}{\includegraphics[width=\linewidth]{img/sinc.jpg}}
+    \parbox{2.5cm}{
+        $X(\omega) = AT\sinc(\frac{\omega T}{2})$ \\ Nullstellen bei $\omega = \frac{2\pi k}{T}$, Maximum bei \\ $X(\omega = 0) = AT$
+    } \\
 
     \textbf{Gaußimpuls} \\
     $x(t) = Ae^{-\pi \left(\frac{t}{\Delta t}\right)^2} \FT X(f) = A\Delta te^{-\pi\left(f\Delta t\right)^2}$ \\
@@ -196,7 +199,7 @@ aperiodisch zeit- und frequenzkontinuierlich.
         E_x & =\frac{1}{R}\int_{-\infty}^{\infty}|x(t)|^2\diff t=\frac{1}{R}\int_{-\infty}^{\infty}|X(f)|^2\diff f \\
             & =\frac{1}{2\pi R}\int_{-\infty}^{\infty}|X(\omega)|^2\diff\omega
     \end{align*}
-    $\frac{|X(f)|^2}{R}$ ist das Energiedichtespektrum in $\frac{\mathrm{J}}{\mathrm{Hz}}$
+    $\frac{|X(f)|^2}{R}$ ist das Energiedichtespektrum in $\frac{\mathrm{J}}{\mathrm{Hz}}$. Integration von $f_0$ bis $f_1$ gibt die Energie des Signals im Frequenzbereich $[f_0,f_1]$
 \end{emphbox}
 
 TODO: Betragspektrum (Amplitudenspektrum), Phasendiagram/Phasenspektrum von Funktionen in $X(f)$ zeichnen
