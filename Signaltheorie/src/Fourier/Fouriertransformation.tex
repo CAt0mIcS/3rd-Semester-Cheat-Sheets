@@ -17,6 +17,22 @@ aperiodisch zeit- und frequenzkontinuierlich.
 \end{emphbox}
 
 \begin{sectionbox}
+    \subsubsection{Gerade und ungerade Eigenschaften}
+    \begin{itemize}
+        \item $x(t)$ ist gerade $\Longleftrightarrow X(f)=2\int_0^\infty x(t)\cos(2\pi ft) \diff t$
+        \item $x(t)$ ist ungerade $\Longleftrightarrow X(f) = -2i\int_0^\infty x(t)\sin(2\pi ft)\diff t$
+    \end{itemize}
+    Man kann jede Funktion in geraden $f_g$ und ungeraden $f_u$ Anteil aufteilen
+    \begin{equation*}
+        f(t)=\underbrace{\frac{1}{2}(f(t)+f(-t))}_{f_g(t)} + \underbrace{\frac{1}{2}(f(t)-f(-t))}_{f_u(t)}
+    \end{equation*}
+    \begin{itemize}
+        \item $X(f)$ ist reel genau dann wenn $f$ gerade \\ $\Rightarrow X_g(f) = \Re{X(f)}$
+        \item $X(f)$ ist imaginär genau dann wenn $f$ ungerade \\ $\Rightarrow X_u(f) = i\Im{X(f)}$
+    \end{itemize}
+\end{sectionbox}
+
+\begin{sectionbox}
     \subsubsection{Existenz und Interpretation}
     \begin{itemize}
         \item Hinreichend: $x(t)$ bis auf endlich viele Sprungstellen stetig und absolut integrierbar: $\int_{-\infty}^{\infty}|x(t)|\diff t<\infty$
@@ -53,7 +69,7 @@ aperiodisch zeit- und frequenzkontinuierlich.
     \begin{tabularx}{\linewidth}{lll}
         \fthead
         \ftgroup{Zeitverschiebung (Laufzeit $\Rightarrow$ lineare Phase, $|X|$ bleibt gleich)}                      \\
-        $x(t+a)$               & $X(f)\,e^{j2\pi a}$                   & $X(\omega)\,e^{j\omega a}$                 \\
+        $x(t+a)$               & $X(f)\,e^{j2\pi fa}$                   & $X(\omega)\,e^{j\omega a}$                 \\
         \ftgroup{Frequenzverschiebung (komplexer Träger)}                                                           \\
         $x(t)\,e^{j2\pi f_0t}$ & $X(f-f_0)$                            & $X(\omega-\omega_0)$                       \\
         \ftgroup{Ähnlichkeitssatz (Streckung/Stauchung, $a\in\mathbb{R}\setminus\{0\}$)}                            \\
