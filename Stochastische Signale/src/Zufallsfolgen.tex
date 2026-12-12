@@ -1,0 +1,57 @@
+\paragraph{independently identically distributed (i.i.d)} einzelnen ZVs einer ZF sind sto. unabh. aber mit gleichen Eigenschaften (gleiches Experiment)
+
+\subsection{Beschreibung von Zufallsfolgen}
+
+\begin{sectionbox}
+    \subsubsection{Allgemeine PDF-Beschreibung}
+    Die ZF $X_i$ ist definiert durch Gruppen von Zufallsvariablen (man beachtet Gruppen aufgrund Abhängigkeiten) $\forall i_1,i_2,...,i_d, \, \forall d \in \mathbb N$ haben wir die Verteilung $f_{X_1,X_2,...,X_d}(x_1,x_2,...,x_d)$ (unendl. viele)
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsubsection{Momentenbeschreibung}
+    Beschreibung der ZF mit Moment $1.$ und $2.$ Ordnung (Verteilung hiermit nicht beschrieben $\rightarrow$ Informationsverlust)
+
+    \begin{description}
+        \item[Erwartungswertfolge] $\forall i: \E[X_i]=\mu_X(i)$
+        \item[Varianzfolge] $\forall i: \Var[X_i]=\sigma_X^2(i)$
+        \item[(Auto-)Korrelationsfolge] $\forall i,j: \E[X_iX_j]=r_X(i,j)$
+        \item[Kovarianzfolge] $\forall i,j: \Cov[X_i,X_j] = c_X(i,j)$
+    \end{description}
+    Um diese Folgen zu bestimmen muss man das Experiment oft durchführen 
+    (z.B. Ofentemperatur nach $i=30$ Minuten beim Aufheizen. Man führt das Experiment oft durch und erhält einen Erwartungswert für $X_{30}$)
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsubsection{Stationarität}
+    Verschieben aller Folgenelemente um $k$ ist identisch. Es gilt $\forall d,k$ \begin{equation*}
+        f_{X_{i_1},...,X_{i_d}}(x_1,...,x_d) = f_{X_{i_1+k},...,X_{i_d+k}}(x_1,...,x_d)
+    \end{equation*}
+
+    \subsubsection*{Wide-Sense-Stationary (WSS-Eigenschaft)}
+    \begin{itemize}
+        \item $\mu_X(i) = \mu_X(i + k) \forall i,k \Leftrightarrow \mu_X$ konstant
+        \item $\sigma_X^2(i) = \sigma_X^2(i + k) \forall i,k \Leftrightarrow \sigma_X$ konstant
+        \item $c_X(i,j) = c_X(i+k,j+k) \forall i,j,k \Rightarrow c_X$ abhängig von der Differenz $j-i$. \\
+            Mit $k=-j$ folgt: $c_X(i,j)=c_X(i-j,0)=c_X(i-j)$
+    \end{itemize}
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsubsection{Random Walk}
+    Beschrieben durch Zufallsfolgen $X_i$ und \begin{equation*}
+        S_n = \sum_{i=1}^n X_i = X_1 + X_2 + ... + X_n
+    \end{equation*}
+    \begin{itemize}
+        \item $X_i$ beschreibt den Ortsinkrement $\pm\delta \Rightarrow X_i\in\{-\delta,+\delta\}$, den wir im $i$-ten Schritt mit W'keit $p$ nach rechts oder W'keit $1-p$ nach links machen
+        \item $S_n$ beschreibt die Position (z.B. des Roboters) nach $n$ Schritten
+        \item Für $n$ gerade sind wir immer auf geraden Punkten
+    \end{itemize}
+    
+    $\E[X_i] = (2p-1)\delta \qquad \Var[X_i] = 4p(1-p)\delta^2$ \\
+    $\E[S_n] = n(2p-1)\delta \qquad \Var[S_n] = 4np(1-p)\delta^2$ \\
+    Mit Rechtsschritte $r = \frac{n+k}{2}$ und Linksschritte $l=\frac{n-k}{2}$ folgt
+    \begin{equation*}
+        P(\{S_n = k\}) = \vect{n \\ \frac{n+k}{2}} p^{\frac{n+k}{2}}(1-p)^{\frac{n-k}{2}}
+    \end{equation*}
+    
+\end{sectionbox}
