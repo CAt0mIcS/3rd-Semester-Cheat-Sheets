@@ -1,8 +1,10 @@
 \documentclass[german, fourcolumn, 6pt]{latex4ei/latex4ei_sheet}
 
 \usepackage{lastpage}
-\usepackage{amsmath}
+\usepackage{amsmath, amssymb}
 \usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
 
 % Colors
 \RequirePackage{latex4ei/latex4ei_colors}
@@ -38,7 +40,8 @@ citecolor=col_link,
 \section{Fouriertransformation}
 \input{src/Fourier/Fouriertransformation.tex}
 
-\columnbreak
+\section{Abtastung}
+\input{src/Abtastung.tex}
 
 \section{Diskrete Fourier}
 \input{src/Fourier/Diskrete Fourier.tex}
@@ -54,7 +57,6 @@ citecolor=col_link,
 \input{src/Fourier/LTI-Systeme.tex}
 
 \section{Diskrete LTI-Systeme}
-\input{src/Fourier/Diskrete FT.tex}
 
 \pagebreak
 
@@ -64,7 +66,6 @@ citecolor=col_link,
 \pagebreak
 \section{MATLAB}
 \input{src/MATLAB.tex}
-
 
 \label{LastPage}
 \end{document}

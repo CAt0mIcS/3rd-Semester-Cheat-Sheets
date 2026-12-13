@@ -31,11 +31,11 @@
 \begin{sectionbox}
     \subsubsection{Rekonstruktion - Voraussetzungen}
     \parbox{3.5cm}{\includegraphics[width = \linewidth]{img/Abtastung.jpg}}
-    \parbox{2.5cm}{Das Gesamtspektrum der Folge $x_s(t)$ überlappen sich nicht, wenn gilt (TODO: Genauer)}
+    \parbox{2.5cm}{Amplitude im Frequenzraum skaliert mit $f_s$. \\ Das Gesamtspektrum der Folge $x_s(t)$ überlappen sich nicht, wenn gilt:}
 
     \begin{itemize}
         \item $X(f)$ ist bandbegrenzt $\lim\limits_{f\rightarrow\pm\infty}X(f)=0$ (ein abgeschnittener $\sin$ ist nicht mehr bandbegrenzt)
-        \item $T_s$ wird genügend klein gewählt $\Leftrightarrow f_s$ wird genügend groß gewählt, ansonsten überlappen sich das Faltungsprodukt $X(f) * S(f)$
+        \item $T_s$ wird genügend klein gewählt $\Leftrightarrow f_s$ wird genügend groß gewählt, ansonsten überlappen sich das Faltungsprodukt $X(f) * S(f)$ (da die Diracs im Frequenzbereich zu nahe wären)
     \end{itemize}
 
     \begin{emphbox}
@@ -43,16 +43,16 @@
         \begin{equation*}
             f_s =\frac{1}{T_s} > 2f_g
         \end{equation*}
+        \begin{description}
+            \item[$f_g$] Nyquist-Frequenz, maximale Frequenz in $X(f)$
+            \item[$2f_g$] Nyquist-Rate
+        \end{description}
     \end{emphbox}
-    \begin{description}
-        \item[$f_g$]: Nyquist-Frequenz, maximale Frequenz in $X(f)$
-        \item[$2f_g$]: Nyquist-Rate
-    \end{description}
 
     \paragraph{Aliasing} Z.B.: Hochfrequenter Sinus wird mit zu niedrigem $f_s$ abgetastet $\Rightarrow$ Es entsteht ein niedrigfrequenter Sinus, welcher eigentlich nicht in $X(f)$ vorhanden ist
 
     \subsubsection{Rekonstruktion}
-    Tiefpassfilter filtert das Spektrum aus $X_s(f)$ mit $k=0$ heraus. An jeden Abtastwert im Zeitbereich $\sinc$ hinzeichnen und addieren.
+    Tiefpassfilter $h_r(t) = \sinc\left(\frac{\pi t}{T_s}\right)$ mit Verstärkung $T_s$ filtert das Spektrum aus $X_s(f)$ mit $k=0$ heraus. An jeden Abtastwert im Zeitbereich $\sinc$ hinzeichnen und addieren.
     \begin{equation*}
         x_k(t) = \int_{-f_g}^{f_g}X(f)e^{j2\pi ft}\diff f
     \end{equation*}

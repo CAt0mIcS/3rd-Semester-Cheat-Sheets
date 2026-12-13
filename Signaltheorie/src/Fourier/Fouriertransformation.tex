@@ -69,7 +69,7 @@ aperiodisch zeit- und frequenzkontinuierlich.
     \begin{tabularx}{\linewidth}{lll}
         \fthead
         \ftgroup{Zeitverschiebung (Laufzeit $\Rightarrow$ lineare Phase, $|X|$ bleibt gleich)}                      \\
-        $x(t+a)$               & $X(f)\,e^{j2\pi fa}$                   & $X(\omega)\,e^{j\omega a}$                 \\
+        $x(t+a)$               & $X(f)\,e^{j2\pi fa}$                  & $X(\omega)\,e^{j\omega a}$                 \\
         \ftgroup{Frequenzverschiebung (komplexer Träger)}                                                           \\
         $x(t)\,e^{j2\pi f_0t}$ & $X(f-f_0)$                            & $X(\omega-\omega_0)$                       \\
         \ftgroup{Ähnlichkeitssatz (Streckung/Stauchung, $a\in\mathbb{R}\setminus\{0\}$)}                            \\
@@ -156,19 +156,47 @@ aperiodisch zeit- und frequenzkontinuierlich.
     \setlength{\tabcolsep}{3pt}
     \begin{tabularx}{\linewidth}{lll}
         \fthead
-        $\delta(t)$      & $1$                                      & $1$                                   \\
-        $\delta(t+a)$    & $e^{j2\pi fa}$                           & $e^{j\omega a}$                       \\
-        $A_0$            & $A_0\delta(f)$                           & $2\pi A_0\delta(\omega)$              \\
-        $e^{j2\pi f_0t}$ & $\delta(f-f_0)$                          & $2\pi\delta(\omega-\omega_0)$         \\
-        $u(t)$           & $\frac{1}{2}\delta(f)+\frac{1}{j2\pi f}$ & $\pi\delta(\omega)+\frac{1}{j\omega}$ \\
+        $\delta(t)$                                                & $1$                                                       & $1$                                   \\
+        $\delta(t+a)$                                              & $e^{j2\pi fa}$                                            & $e^{j\omega a}$                       \\
+        $A_0$                                                      & $A_0\delta(f)$                                            & $2\pi A_0\delta(\omega)$              \\
+        $e^{j2\pi f_0t}$                                           & $\delta(f-f_0)$                                           & $2\pi\delta(\omega-\omega_0)$         \\
+        $u(t)$                                                     & $\frac{1}{2}\delta(f)+\frac{1}{j2\pi f}$                  & $\pi\delta(\omega)+\frac{1}{j\omega}$ \\
+        $\displaystyle\sum_{k=-\infty}^{\infty}c_ke^{j2\pi f_0kt}$ & $\displaystyle\sum_{k=-\infty}^{\infty}c_k\delta(f-kf_0)$
     \end{tabularx}
 
 
     \textbf{Rechtecksimpuls} \\
-    \parbox{4cm}{\includegraphics[width=\linewidth]{img/sinc.jpg}}
-    \parbox{2.5cm}{
-        $X(\omega) = AT\sinc(\frac{\omega T}{2})$ \\ Nullstellen bei $\omega = \frac{2\pi k}{T}$, Maximum bei \\ $X(\omega = 0) = AT$
-    } \\
+    \includegraphics[width=\linewidth]{img/sinc.jpg} \\
+    \begin{tabular}{clll}
+        \textbf{Variable}
+         & \textbf{Funktion}
+         & \textbf{Nullstellen}
+         & \textbf{Maximum}                                        \\
+        \midrule
+        \textit{Freq.b.}                                           \\
+        $\omega$
+         & $X(\omega) = AT \sinc\!\left(\frac{\omega T}{2}\right)$
+         & $\omega_k = \frac{2\pi k}{T}$
+         & $X(0) = AT$                                             \\
+        $f$
+         & $X(f) = AT \sinc(\pi f T)$
+         & $f_k = \frac{k}{T}$
+         & $X(0) = AT$                                             \\
+        \addlinespace[4pt]
+        \midrule
+        \textit{Zeitb.}                                            \\
+        $\omega_0$
+         & $x(t) = \sinc(\omega_0 t)$
+         & $t_k = \frac{k\pi}{\omega_0}$
+         & $x(0) = 1$                                              \\
+        $f_0$
+         & $x(t) = \sinc(2\pi f_0 t)$
+         & $t_k = \frac{k}{2 f_0}$
+         & $x(0) = 1$                                              \\
+        \addlinespace[2pt]
+        \bottomrule
+    \end{tabular}
+    \vspace{2pt}
 
     \textbf{Gaußimpuls} \\
     $x(t) = Ae^{-\pi \left(\frac{t}{\Delta t}\right)^2} \FT X(f) = A\Delta te^{-\pi\left(f\Delta t\right)^2}$ \\
@@ -178,9 +206,10 @@ aperiodisch zeit- und frequenzkontinuierlich.
         \item Bei $t=\pm \Delta t$ ist der Impuls auf $\approx 0.456$ des Maximums abgeklungen, bei $t=\pm 2\Delta t$ ist der Signalwert kleiner als $3.5A\cdot 10^{-6}$
     \end{itemize}
 
-    \textbf{Sinussignal} \\
+    \textbf{Periodische Signale} \\
     $x(t) = A\sin(2\pi f_0 t) \FT X(f) = j\frac{A}{2}(\delta(f + f_0) - \delta(f - f_0))$ \\
     $x(t) = A\cos(2\pi f_0 t) \FT X(f) = \frac{A}{2}(\delta(f + f_0) + \delta(f - f_0))$ \\
+    Signalenergie (Amplitude) wird gleichmäßig auf $-f_0$ und $+f_0$ aufgeteilt.
 
     \textbf{Akausale Sprungfunktion} \\
     Sprung von $-1V$ zu $1V \FT X(f) = \frac{1}{j\pi f}V$
@@ -219,5 +248,4 @@ aperiodisch zeit- und frequenzkontinuierlich.
 \end{emphbox}
 
 TODO: Betragspektrum (Amplitudenspektrum), Phasendiagram/Phasenspektrum von Funktionen in $X(f)$ zeichnen
-TODO: $X(f)$ zeichnen für cos/sin und welche Amplitude bei 2 1V diracs -> 2Vcos?
 TODO: Herleitung von Faltung von $\cos(2\pi f_0 t) \FT X(f)$ also $X(f) * X(f) * ...$ (s. vl 5 teil 1)

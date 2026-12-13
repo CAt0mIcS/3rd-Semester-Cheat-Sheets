@@ -4,15 +4,20 @@ Ein System ist ein LTI-System (Linear, Time Invariant), wenn für beliebige Eing
     \item[Zeitinvarianz] $\mathcal{T}(x(t-t_0))=y(t-t_0)$
 \end{description}
 
-\textbf{Eigenschaften}
-\begin{description}
-    \item[stabil] falls $\int_{-\infty}^\infty h(t)\diff t < \infty$
-    \item[kausal] Wert des Ausgangssignals hängt nur vom Eingangssignal ab $\Leftrightarrow h(t)=0 \, \forall t<0$. Es gibt nicht kausale LTI-Systeme
-\end{description}
+\subsection{Impuls- und Sprungantwort}
+\begin{sectionbox}
+    \subsubsection{Zusammenhang}
+    \begin{equation*}
+        h(t) = \frac{d}{dt} s(t) \qquad s(t) = \int_{-\infty}^t h(\tau)d\tau
+    \end{equation*}
+
+    \subsubsection{Wichtige Systeme}
+    TODO: Bilder 1. und 2. Ordnung h, s, $|H|$, $phase_H$
+\end{sectionbox}
 
 \begin{sectionbox}
     \subsection{Stabilität}
-    \paragraph{Notwendige Bedingung} Alle Koeffizienten des charakteristischen Polynoms (Nenner der Übertragungsfunktion) müssen das gleiche Vorzeichen haben.
+    \paragraph{Notwendige Bedingung} Alle Koeffizienten des charakteristischen Polynoms (Nenner der Übertragungsfunktion) müssen das gleiche Vorzeichen haben und $\int_{-\infty}^\infty h(t)\diff t < \infty$.
     \begin{description}
         \item[asymptotisch stabil] $\lim_{t\rightarrow \infty}h(t)=0$. Alle Pole in der linken Halbebene im PN-Diagramm.
         \item[instabil] $\lim_{t\rightarrow\infty}=\infty$. Alle Polstellen in der rechten Halbebene im PN-Diagramm.
@@ -52,6 +57,7 @@ Ein System ist ein LTI-System (Linear, Time Invariant), wenn für beliebige Eing
 
 \subsection{Graphische Faltung}
 \begin{sectionbox}
+    \subsubsection{Kontinuierlich}
     $t>0$ schiebt nach rechts! \\
     Faltung stückw. konst. Funktionen ergibt stück. lineare Funktionen $\Rightarrow$ Wert am Ende jedes Bereichs ausrechnen und mit Geraden verbinden
     \begin{enumerate}
@@ -66,6 +72,23 @@ Ein System ist ein LTI-System (Linear, Time Invariant), wenn für beliebige Eing
 
     \textbf{Faltung mit Dirac $h(t) = \alpha\delta(t - T)$} \\
     $(h * x)(t)=\alpha x(t-T) \Rightarrow$ Ausgangssignal wird um $T$ nach rechts verschoben und mit $\alpha$ skaliert
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsubsection{Diskrete Faltung (zwei Diracfolgen) $x[n]*h[n]$}
+    \begin{enumerate}
+        \item Tabelle aufstellen \begin{equation*}
+                  \begin{tabular*}{\linewidth}{l|llllll}
+                      n & \dots & -1 & 0 & 1 & 2 & \dots \\ \hline
+                      x[0]h[n]=  \\
+                      x[1]h[n-1]= \\
+                      \vdots \\ \hline
+                      y[n]
+                  \end{tabular*}
+              \end{equation*}
+        \item Für $x[0], x[1], ...$ den jeweiligen Wert einsetzen und dadurch angeben, um wie viel $h[n]$ skaliert wird (z.B. $x[0]=-2 \Rightarrow x[0]h[n]=-2h[n]$)
+        \item $y[n]$ ergibt sich aus der Summe übereinanderliegender Zeilen
+    \end{enumerate}
 \end{sectionbox}
 
 \subsection{Bode-Diagramm}

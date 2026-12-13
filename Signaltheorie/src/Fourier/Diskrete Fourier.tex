@@ -1,28 +1,59 @@
 \subsection{Diskrete Fourierreihe}
-Zeit- und periodisch frequenzdiskret
+Zeit- und periodisch frequenzdiskret in Frequenzbins
 \begin{sectionbox}
-    \begin{tabular*}{\columnwidth}{lcl}
+    \begin{tabular*}{\columnwidth}{lcll}
         $t$ & $\rightarrow$ & $n T_s$ \\
-        $f$ & $\rightarrow$ & $k\Delta f$ \\
+        $f$ & $\rightarrow$ & $k\Delta f$ & Frequenzbins \\
         $\tilde x(nT_s)$ & $\rightarrow$ & $\tilde x[n]$ \\
         $\diff t$ & $\rightarrow$ & $ T_s$ \\
         $T_0$ & $\rightarrow$ & $N T_s$ \\
     \end{tabular*}
     \begin{emphbox}
         \begin{align*}
-             & \tilde X[k]=\frac{1}{NT_s}\sum_{n=0}^{N-1}\tilde x[n]e^{-j\frac{2\pi kn}{N}}T_s & \text{Analyse}  \\
-             & \tilde x[n] = \sum_{k=0}^{N-1}\tilde X[k]e^{j\frac{2\pi kn}{N}}                 & \text{Synthese}
+             & \tilde X[k]=\frac{1}{N}\sum_{n=0}^{N-1}\tilde x[n]e^{-j\frac{2\pi kn}{N}} & \text{Analyse}  \\
+             & \tilde x[n] = \sum_{k=0}^{N-1}\tilde X[k]e^{j\frac{2\pi kn}{N}}           & \text{Synthese}
         \end{align*}
     \end{emphbox}
-    Parseval'sche Theorem gilt \\
 
-    Analysezeitfenster $N T_s$ muss ein ganzzahliges Vielfaches der Periode des Signals sein, sonst verteilt sich die Signalenergie über mehrere Frequenzbins $\rightarrow$ Leakage-Effekt. \\
-    \paragraph{Lösung: Fensterung} Fensterfunktion mit Signal multipliziert. Spektrumsamplitude muss mit Fläche des Fenstersignals korrigiert werden (TODO: Matlab)
+    \subsubsection{Parseval}
+    \begin{equation*}
+        \frac{1}{N}\sum_{n=0}^{N-1}|\tilde x[n]|^2 = \sum_{k=0}^{N-1}|\tilde X[k]|^2
+    \end{equation*}
 
     \subsubsection{Eigenschaften}
     \begin{itemize}
-        \item $\tilde X[k + N] = \tilde X[k]$
+        \item $\tilde X[k]$ und $\tilde x[n]$ sind periodisch in $N=\frac{T_0}{T_s}$
+        \item Bei geradzahligem $N$ wird die Nyquist-Frequenz bei $k=\frac{N}{2}$ genau erreicht. Bei ungeradzahligem $N$ genau nicht
+        \item Bei Halbwellensymmetrie treten im Spektralbereich nur die ungeradzahligen Vielfachen der Grundfrequenz $\frac{1}{T_0}$ auf. Der Rest ist $0$
     \end{itemize}
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsubsection{Fensterung}
+    Analysezeitfenster $NT_s$ muss ein ganzzahliges Vielfaches der Periode des Signals sein $\Leftrightarrow$ Jede Frequenz im Signal muss genau auf einem Bin liegen, also ein ganzzahliges Vielfaches von $\Delta f$ sein. \\
+    Andernfalls verteilt sich die Signalleistung über mehrere Frequenzbins und die Amplitude im Frequenzbereich entspricht nicht der Amplitude im Zeitbereich. Gesamte Signalleistung bleibt jedoch gleich nach Parseval. Wird erst durch Fensterung verkleinert \\
+    $\tilde x_w[n] = w[n]\tilde x[n]$
+
+    \subsubsection*{Amplitudenanpassung}
+    Fensterung verkleinert Amplitude um den Mittelwert der Fensterfunktion $\overline w$. Man teilt $\tilde X[k]$ durch die Summe der Fensterpunkte
+    \begin{equation*}
+        \tilde X_w[k] = \frac{1}{\sum_{n=1}^{N-1}w[n]}\sum_{n=0}^{N-1}w[n]x[n]e^{-j\frac{2\pi kn}{N}}
+    \end{equation*}
+    \textbf{MATLAB}: \\
+    \textsl{fft(x\_w) / sum(w)} bzw. \textsl{fft(x\_w) / N / mean(w)} mit \textsl{mean(w)} $= \overline w$
+
+    \subsubsection{Leitsungsanpassung}
+    \begin{equation*}
+        P=\dfrac{\sum_{k=1}^{N-1}\left|\operatorname{fft}(x_w)[k]\right|^2}{N\sum_{n=1}^{N-1}w[n]^2}
+    \end{equation*}
+    \textbf{MATLAB}: \\
+    \textsl{P = sum(abs(fft(x\_w)).\^{} 2) / (N * sum(w.\^{}2))}
+
+    \subsubsection*{Flat-Top Fenster}
+    Sehr hohe Ablesegenauigkeit der Maximalamplitude eines sinusförmigen Signals unbekannter Frequenz.
+
+    \subsubsection*{von-Hann Fenster}
+    Kompromiss zwischen Ablesegenauigkeit der Maximalamplitude und Analysebandbreite (Frequenzkomponenten voneinander getrennt, Signalleistung so wenig wie möglich aufgeteilt)
 \end{sectionbox}
 
 \subsection{Diskrete Fouriertransformation}
@@ -34,7 +65,8 @@ finit (Beschränkung auf bestimmte Zeitdauer $\rightarrow$ evtl. Abschneidefehle
              & x[n] = \frac{1}{N} \sum_{k=0}^{N-1} X[k]e^{j\frac{2\pi kn}{N}} & \text{Synthese}
         \end{align*}
     \end{emphbox}
-    Parseval'sche Theorem gilt nur durch Umskalierung
+    Auch wenn das Signal nicht periodisch ist, behandelt die DFT es so, als wäre es. \\
+    Parseval'sche Theorem gilt nur durch Umskalierung (TODO)
 \end{sectionbox}
 
 \subsection{Zeitdiskrete Fouriertransformation}
@@ -52,8 +84,11 @@ Nur die Zeit wird bei unendl. langem Signal diskretisiert ($\rightarrow$ keine A
             x[n]      & = \frac{1}{2\pi}\int_0^{2\pi}X(\Omega)e^{j\Omega n} d\Omega & \text{Synthese}
         \end{align*}
     \end{emphbox}
-    TODO: Bsp. 7.1
-    \paragraph{Periodisch} $X(\Omega) = X(\Omega + 2\pi)$
+    \subsubsection{Eigenschaften}
+    \begin{itemize}
+        \item $2\pi$-periodisch: $X(\Omega) = X(\Omega + 2\pi)$. Bei nicht-bandbegrenzten Signalen kommt es zu Aliasing
+        \item Spektrum kontinuierlich, Zeitsignal der Rücktransformation diskret (TODO: Abstand)
+    \end{itemize}
 
     \subsubsection{Parseval}
     \begin{equation*}
