@@ -1,0 +1,58 @@
+Diskrete Version der Laplace-Transformation.
+
+\begin{emphbox}
+    \begin{align*}
+        \mathcal Z[x[n]] & = \sum_{n=-\infty}^{\infty}x[n]z^{-n} \qquad z = e^{sT} & \text{allg.}  \\
+        \mathcal Z[x[n]] & = \sum_{n=0}^{\infty}x[n]z^{-n}                         & \text{kausal}
+    \end{align*}
+    mit Abtastperiode $T$
+\end{emphbox}
+
+\subsection{Konvergenz}
+\begin{sectionbox}
+    \subsubsection{Konvergenzradius $r$}
+    \begin{align*}
+        |z| > \frac{1}{r} & \quad\Longrightarrow\quad \text{konvergent} \\
+        |z| < \frac{1}{r} & \quad\Longrightarrow\quad \text{divergent}
+    \end{align*}
+    \begin{itemize}
+        \item $x[n]$ transformierbar für $|z|> \frac{1}{r} \rightarrow X(z)$ analytische, eindeutige Bildfunktion
+        \item $X(z)$ analytische Fkt für $|z| > \frac{1}{r} \rightarrow$ es gibt eindeutige Originalfunktion
+    \end{itemize}
+
+    \subsubsection{Pol-Nulstellen-Diagram}
+    \begin{itemize}
+        \item linke Halbebene ($s$) wird ins Innere des Einheitskreises in der $z$-Ebene abgebildet (TODO: mathemat. Abb.)
+        \item rechte Halbebene ($s$) wird außerhalb des Einheitskreises in der $z$-Ebene abgebildet
+        \item Für stabile, kausale Systeme müssen alle Polstellen somit im Inneren des Einheitskreises liegen
+        \item $j\omega$-Achse in der $s$-Ebene $\rightarrow$ Rand des Einheitskreises in der $z$-Ebene
+        \item $s=\pm j\frac{2\pi}{T}, \pm j\frac{4\pi}{T}, ...$ wird auf $z=1$ abgebildet
+        \item $s=\pm j\frac{\pi}{T}, \pm j\frac{3\pi}{T}, ...$ wird auf $z=-1$ abgebildet
+    \end{itemize}
+\end{sectionbox}
+
+\subsection{Zusammenhang zur ZDFT}
+\begin{equation*}
+    \sum_{n=-\infty}^\infty (x[n]r^{-n})e^{-j\overbrace{\omega T n}^{\Omega}} = \mathcal F[x[n]r^{-n}]
+\end{equation*}
+Für $r=1$ gilt $|z|=1$ und \begin{equation*}
+    X(z)|_{z=e^{j\omega}} = \mathcal F[x[n]]
+\end{equation*}
+Der Rand des Einheitskreises in der $z$-Ebene entspricht der DFT
+
+\subsection{Wichtige Reihen}
+\begin{equation*}
+    \underset{\text{Harmonische Reihe}}{\sum_{n=1}^\infty \frac{1}{n} = \infty} \qquad \qquad \underset{\text{Geometrische Reihe}}{\sum_{n=0}^\infty q^n = \frac{1}{1-q}} \qquad \text{falls}\ |q|<1
+\end{equation*}
+\begin{equation*}
+    \sum_{n=1}^\infty \frac{1}{n^\alpha} = \begin{cases} \text{konvergent}, & \alpha > 1 \\ \text{divergent}, & \alpha \le 1 \end{cases} \qquad \qquad \qquad \qquad \qquad \qquad
+\end{equation*}
+\begin{equation*}
+    e^x = \sum_{n = 0}^{\infty} \frac{x^n}{n!} = \lim\limits_{n\rightarrow\infty}\left(1+\frac{x}{n}\right)^n
+\end{equation*}
+\begin{equation*}
+    \sin (z) = \sum_{n = 0}^{\infty} (-1)^n \frac{z^{2n +1}}{(2n +1)!} = \frac{e^{iz} - e^{-iz}}{2i} \\
+\end{equation*}
+\begin{equation*}
+    \cos (z) = \sum_{n = 0}^{\infty} (-1)^n \frac{z^{2n}}{(2n)!} = \frac{e^{iz} + e^{-iz}}{2}\\
+\end{equation*}
