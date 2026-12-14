@@ -1,7 +1,7 @@
 \subsection{Randwertprobleme der Potentialtheorie}
 \begin{sectionbox}
       \paragraph{Homogenes Randwertproblem} Beide Grenzen haben Potential 0.
-      Zu lösen ist die \textsc{Poisson}-Gleichung $\div(\varepsilon \nabla \Phi) = -\rho$ auf $\interior \Omega$:\\
+      Zu lösen ist die \textsc{Poisson}-Gleichung $\div(\epsilon \nabla \Phi) = -\rho$ auf $\interior \Omega$:\\
 
       \subsubsection{Dirichlet Randwertproblem}
       \paragraph{Voraussetzung} vorgegebenes Potential $\Phi_D$ auf dem Rand $\partial\Omega$
@@ -22,7 +22,7 @@
       \end{center}
 
       \paragraph{Mehrelektroden-Kondensator RWP}
-      $\div(\varepsilon \nabla \Phi) = 0$ in $\interior \Omega$ und $\int_{\partial \Omega_l} \varepsilon \frac{\partial \Phi}{\partial \vec n} \diff \vec a = Q_l$, besitzt bis auf eine additive Konstante eine eindeutige Lösung
+      $\div(\epsilon \nabla \Phi) = 0$ in $\interior \Omega$ und $\int_{\partial \Omega_l} \epsilon \frac{\partial \Phi}{\partial \vec n} \diff \vec a = Q_l$, besitzt bis auf eine additive Konstante eine eindeutige Lösung
 
       \vspace{2mm}
       \subsubsection{Gemischtes Randwertproblem}
@@ -35,68 +35,176 @@
       \end{center}
 \end{sectionbox}
 
-\subsubsection{Spektralzerlegung}
-Lösungsverfahren:\\
+\subsection{Greenfunktion $G$ - Umkehrung von $\div(\epsilon \nabla\cdot)$}
+Lösung des RWP mit homogenen Randbedingungen und Raumladungsdichte $\rho(\vec r) = \delta(\vec r - \vec r')$ (Einheitspunktladung bei $\vec r'$) \begin{equation*}
+      \div(\epsilon\nabla G)=-\delta(\vec r - \vec r '), \quad \Delta\varphi = -\frac{\rho}{\epsilon} \Rightarrow \varphi = \int_\Omega G(\vec r, \vec r')\rho(\vec r')dv'
+\end{equation*}
+
+
+\subsection{Allgemeiner Ansatz zum Lösen bel. Potentiale}
+\begin{equation*}
+      \Phi = \Phi^{(0)} + \varphi \Longrightarrow -\div(\epsilon\nabla\varphi) = \rho + \div(\epsilon\nabla\Phi^{(0)})
+\end{equation*}
 \begin{enumerate}
-      \item Ansatz: $\Phi = \Phi^{(0)} + \varphi \Rightarrow -\div(\epsilon\nabla\varphi)=\underbrace{\rho + \div(\epsilon\nabla\Phi^{(0)})}_{f}$\\
-            Finde hinreichend glatte Funktion $\Phi^{(0)}$ welche inhomogene Randbedingungen erfüllt. \\
-            (bequemste Wahl: Lösung der Laplacegleichung $\Rightarrow f = \rho$).\\
-            $\varphi$ löst $-\div(\varepsilon\nabla\varphi) = f$ mit homogenen RB.
-      \item Finde Eigenfunktionen von $\varphi$ (homog. RB): $-\div(\varepsilon \nabla b_n) = \lambda_n b_n$\\
-            Es gilt $\lambda_n > 0$.
-      \item Ansatz $\varphi(\vec r) = \sum_{n = 1}^\infty \alpha_n b_n(\vec r)$\\
-            Bestimmung der Entwicklungskoeffizienten: $\alpha_n = \frac{\langle b_n,f\rangle}{\lambda_n} = \frac{1}{\lambda_n}\iiint_\Omega b_n^* f dv$\\
-      \item Spektraldarstellung: $G(\vec r, \vec r') = \sum_{n = 1}^\infty b_n (\vec r) \frac{1}{\lambda_n} b_n (\vec r')^*$
-      \item $\varphi(\vec r) = \iiint_{\Omega}G(\vec r, \vec r')f(\vec r')dv'$
+      \item Finde hinreichend glatte Funktion $\Phi^{(0)}$, welche inhomogene Randbedingungen erfüllt (oft so gewählt, das sie $\Delta \Phi^{(0)}=0$ (quellenfreier Fall) erfüllt)
+      \item Finde $\varphi$, welche den quellenbehafteten Fall mit homogenen Randbedingungen erfüllt
 \end{enumerate}
 
+\subsection{Lösungsverfahren für $\Phi^{(0)}$}
+\begin{sectionbox}
+      \subsubsection{Separationsansatz - kartesisch}
+      \begin{enumerate}
+            \item Ansatz: $\Phi^{(0)}(x_1,x_2,x_3)=b_1(x_1)b_2(x_2)b_3(x_3)$ mit inhomogenen RB in nur einer Koordinate (z.B. $x_2$). Ansonsten in Teilprobleme aufteilen
+            \item Einsetzen und durch $b_1b_2b_3$ teilen \begin{equation*}
+                        \frac{\Delta\Phi^{(0)}}{b_1b_2b_3} = \frac{1}{b_1}\frac{\partial^2}{\partial x_1^2}b_1 + \frac{1}{b_2}\frac{\partial^2}{\partial x_2^2}b_2 + \frac{1}{b_3}\frac{\partial^2}{\partial x_3^2}b_3 = 0
+                  \end{equation*}
+            \item Daraus folgt, dass jeder der Terme konstant sein muss
+            \item Richtung mit homog. RB muss schwingen \begin{equation*}
+                        -\frac{\partial^2}{\partial x_1^2}b_1 = \lambda_1b_1 \qquad -\frac{\partial^2}{\partial x_3^2}b_3 = \lambda_3b_3
+                  \end{equation*}
+            \item Richtung mit inhomog. RB muss monoton fallen/wachsen \begin{equation*}
+                        +\frac{\partial^2}{\partial x_2^2}b_2 = \lambda_2b_2
+                  \end{equation*}
+            \item Separationsgleichung (aufgelöst nach der inhomog. Koordinate) \begin{equation*}
+                        -\lambda_1 + \lambda_2 - \lambda_3 = 0 \quad\Rightarrow\quad \lambda_2 = \lambda_1 + \lambda_3
+                  \end{equation*}
+            \item Lösung dieser DGLs gibt mit $k_i=\sqrt{\lambda_i}$ \begin{align*}
+                        b_1 = & A_1\sin(k_1x_1) + B_1\cos(k_1x_1)   \\
+                        b_2 = & A_2\sinh(k_2x_2) + B_2\cosh(k_2x_2) \\
+                        b_3 = & A_3\sin(k_3x_3) + B_3\cos(k_3x_3)
+                  \end{align*}
+            \item Homogene RB einsetzen:
+                  \begin{itemize}
+                        \item $x_1$, $x_3$: RB bei $0$ wählt $\sin$ oder $\cos$, RB am anderen
+                              Ende quantisiert $k_{1,n_1}$ und $k_{3,n_3}$ -- unabhängig voneinander.
+                        \item $x_2$: $k_{2,n_1n_3} = \sqrt{k_{1,n_1}^2 + k_{3,n_3}^2}$ ist dadurch
+                              festgelegt; die homogene Seite wählt $\sinh$ oder $\cosh$.
+                  \end{itemize}
+            \item Superposition: Jedes Produkt $b_1b_2b_3$ erfüllt Laplace und die
+                  homogenen RB, also auch die Doppelsumme (Startwerte von $n_1, n_3$
+                  je nach RB bei $0$ oder $1$) ($b_1$ abh. von $n_1$, $b_3$ abh. von $n_3$, $b_2$ abh. von $n_1,n_3$):
+                  \begin{equation*}
+                        \Phi^{(0)} = \sum_{n_1}^\infty\sum_{n_3}^\infty a_{n_1n_3}b_1(x_1)b_2(x_2)b_3(x_3)
+                  \end{equation*}
+            \item Koeffizienten: inhomogene RB $\Phi^{(0)}(x_1,L_2,x_3) = V(x_1,x_3)$
+                  einsetzen und durch Orthogonalität nach $a_{n_1,n_3}$ auflösen \begin{equation*}
+                        a_{n_1n_3} = \frac{\iint V(x_1,x_3)  b_1(x_1)b_3(x_3)dx_1dx_3}{b_2(L_2)\int b_1^2dx_1\int b_3^2dx_3}
+                  \end{equation*}
+      \end{enumerate}
+\end{sectionbox}
+
+\begin{sectionbox}
+      \subsubsection{Separationsansatz - Kugel}
+      \begin{enumerate}
+            \item Ansatz: $\Phi^{(0)}(r, \theta)=b_1(r)b_2( \theta)$ (azimutalsymmetrisch, keine $\varphi$-Abhängigkeit) mit inhomogenen RB in nur einer Koordinate (hier $r$, also auf einer Kugelfläche $r=R$). Ansonsten in Teilprobleme aufteilen
+            \item Einsetzen, durch $b_1b_2$ teilen und mit $r^2$ multiplizieren \begin{equation*}
+                        \frac{1}{b_1}\frac{\partial}{\partial r}\left(r^2\frac{\partial}{\partial r}b_1\right) + \frac{1}{b_2\sin \theta}\frac{\partial}{\partial \theta}\left(\sin \theta\frac{\partial}{\partial \theta}b_2\right) = 0
+                  \end{equation*}
+            \item Daraus folgt, dass jeder der Terme konstant sein muss
+            \item Richtung mit homog. RB muss schwingen ($ \theta$: endlich bei $0$ und $\pi$) \begin{equation*}
+                        -\frac{1}{\sin \theta}\frac{\partial}{\partial \theta}\left(\sin \theta\frac{\partial}{\partial \theta}b_2\right) = \lambda_2b_2
+                  \end{equation*}
+            \item Richtung mit inhomog. RB muss monoton fallen/wachsen \begin{equation*}
+                        +\frac{\partial}{\partial r}\left(r^2\frac{\partial}{\partial r}b_1\right) = \lambda_1b_1
+                  \end{equation*}
+            \item Separationsgleichung (aufgelöst nach der inhomog. Koordinate) \begin{equation*}
+                        \lambda_1 - \lambda_2 = 0 \quad\Rightarrow\quad \lambda_1 = \lambda_2
+                  \end{equation*}
+            \item Lösung dieser DGLs gibt mit $\lambda_2=l(l+1)$ (mit $x=\cos \theta$ wird die $ \theta$-Gleichung zur Legendre-DGL) \begin{align*}
+                        b_1 = & A_1r^l + B_1r^{-(l+1)}                    \\
+                        b_2 = & A_2P_l(\cos \theta) + B_2Q_l(\cos \theta)
+                  \end{align*}
+            \item Homogene RB einsetzen:
+                  \begin{itemize}
+                        \item $ \theta$: Endlichkeit bei $0$ und $\pi$ streicht $Q_l$ und quantisiert $l\in\mathbb{N}_0$.
+                        \item $r$: $\lambda_1 = l(l+1)$ ist dadurch festgelegt; die homogene Seite wählt $r^l$ (Innenraum, endlich bei $r=0$) oder $r^{-(l+1)}$ (Außenraum, $\Phi\to 0$ für $r\to\infty$), in der Kugelschale beide.
+                  \end{itemize}
+            \item Superposition: Jedes Produkt $b_1b_2$ erfüllt Laplace und die
+                  homogenen RB, also auch die Summe (Einfachsumme, da nur eine homogene Richtung; $b_1$ und $b_2$ abh. von $l$):
+                  \begin{equation*}
+                        \Phi^{(0)} = \sum_{l=0}^\infty a_l b_1(r)b_2( \theta)
+                  \end{equation*}
+            \item Koeffizienten: inhomogene RB $\Phi^{(0)}(R, \theta) = V( \theta)$
+                  einsetzen und durch Orthogonalität (Gewicht $\sin \theta$) nach $a_l$ auflösen \begin{align*}
+                        a_l & = \frac{\int_0^{\pi} V( \theta)  b_2( \theta)\sin \theta d \theta}{b_1(R)\int_0^{\pi} b_2^2\sin \theta d \theta} \\
+                            & = \frac{2l+1}{2 b_1(R)}\int_0^{\pi} V( \theta) P_l(\cos \theta)\sin \theta d \theta
+                  \end{align*}
+      \end{enumerate}
+\end{sectionbox}
+
+\begin{sectionbox}
+      \subsubsection{Konforme Abbildung - 2D, Elektronen auf Linien $u=const.$}
+      TODO
+\end{sectionbox}
 
 
-\subsection{Greenfunktion $G$ - Umkehrung von $\div(\epsilon \nabla\cdot)$}
-Def: Lösung des RWP mit hom. Randbed. und Störung $\rho(\vec r) = \delta(\vec r - \vec r')$ (Einheitspunktladung bei $\vec r'$)\\
-Poissongleichung $\Delta\varphi = -\frac{\rho}{\varepsilon_0}$ wird durch das Coulomb-Integral gelöst.
-Allg. Lösung: $\Phi(\vec r) = \varphi(\vec r)+\psi(\vec r) = \int_\Omega G(\vec r, \vec r')\rho(\vec r') \diff^3 \vec r' + \psi(\vec r)$\\
-für $\varepsilon(\vec r) = \varepsilon$: $\psi(\vec r) = -\varepsilon\iint_{\partial V^{(D)}}\left[\dfrac{\partial G(\vec r, \vec r')}{\partial\vec n'}\Phi_D(\vec r')\right]\diff a'+\varepsilon\iint_{\partial V^{(N)}}\left[G(\vec r, \vec r')\dfrac{\partial\Phi_N(\vec r')}{\partial n'}\right]\diff a'$
-\\
-Beispiel Punktladung: $G_{\text{Vac}}(\vec r, \vec r') = \frac{1}{4 \pi \varepsilon} \frac{1}{\norm{\vec r - \vec r'}}$
+\subsection{Lösungsverfahren für $\varphi$}
+\begin{sectionbox}
+      \subsubsection{Spektralzerlegung - beschränktes Gebiet}
+      \begin{enumerate}
+            \item Ansatz: $\Phi = \Phi^{(0)} + \varphi \Rightarrow -\div(\epsilon\nabla\varphi)=\underbrace{\rho + \div(\epsilon\nabla\Phi^{(0)})}_{f}$\\
+                  Finde hinreichend glatte Funktion $\Phi^{(0)}$, welche die inhomogenen RB erfüllt (ist $\Phi^{(0)}$ harmonisch, gilt $f = \rho$).\\
+                  $\varphi$ löst $-\div(\epsilon\nabla\varphi) = f$ mit homogenen RB.\\
+                  Für $\epsilon = \mathrm{const}$: $-\Delta\varphi = \tilde f$ mit $\tilde f = f/\epsilon$ ($\epsilon$ taucht ab hier nur noch in $\tilde f$ auf).
+            \item Finde die Eigenfunktionen des Operators mit denselben homogenen RB wie $\varphi$:
+                  $-\Delta b_n = \lambda_n b_n$ (allgemein $-\div(\epsilon\nabla b_n) = \lambda_n b_n$).\\
+                  Es gilt $\lambda_n > 0$ (sofern mindestens ein Rand Dirichlet ist).\\
+                  Separationsansatz kartesisch (Quader):
+                  \begin{enumerate}
+                        \item Ansatz: $b(\vec r) = b_1(x_1)b_2(x_2)b_3(x_3)$
+                        \item Einsetzen und durch $b_1b_2b_3$ teilen \begin{equation*}
+                                    -\frac{b_1''}{b_1} - \frac{b_2''}{b_2} - \frac{b_3''}{b_3} = \lambda
+                              \end{equation*}
+                        \item Jeder Term ist konstant; alle Richtungen haben homog. RB, also schwingen alle \begin{equation*}
+                                    -b_1'' = \lambda_1 b_1 \qquad -b_2'' = \lambda_2 b_2 \qquad -b_3'' = \lambda_3 b_3
+                              \end{equation*}
+                        \item Separationsgleichung \begin{equation*}
+                                    \lambda = \lambda_1 + \lambda_2 + \lambda_3
+                              \end{equation*}
+                        \item Lösung mit $k_j = \sqrt{\lambda_j}$: $b_j = A_j\sin(k_jx_j) + B_j\cos(k_jx_j)$
+                        \item Homogene RB einsetzen
+                        \item Normieren: $1 \overset{!}{=} \int_0^{L_j} b_j^2 dx_j$
+                        \item Ergebnis \begin{equation*}
+                                    b_n(\vec r) = b_{n_1n_2n_3}(\vec r) = b_1(x_1)b_2(x_2)b_3(x_3)
+                              \end{equation*}
+                  \end{enumerate}
+            \item Ansatz \begin{equation*}
+                        \varphi(\vec r) = \sum_{n_1n_2n_3}\alpha_{n_1n_2n_3} b_{n_1n_2n_3}(\vec r)
+                  \end{equation*}
+                  Bestimmung der Entwicklungskoeffizienten ($b_n$ orthonormiert, $\lambda_n=\lambda$) \begin{equation*}
+                        \alpha_n = \frac{\langle b_n,\tilde f\rangle}{\lambda_n} = \frac{1}{\lambda_n}\iiint_\Omega b_n^* \tilde f dv
+                  \end{equation*}
+            \item Alternativ (äquivalent) über die Spektraldarstellung der Greenfunktion \begin{align*}
+                        G(\vec r,\vec r') & = \sum_{n} b_n(\vec r) \frac{1}{\lambda_n} b_n(\vec r')^*      \\
+                        \varphi(\vec r)   & = \iiint\limits_\Omega G(\vec r,\vec r') \tilde f(\vec r') dv'
+                  \end{align*}
+      \end{enumerate}
+\end{sectionbox}
 
-\subsubsection{Spektralzerlegung mit Greenfunktion}
-Problem: \boxed{- \lpo \varphi = \tilde{f}}
-
-\begin{itemize}
-      \item Sperationsansatz für die Eigenfunktionen: \\
-            $b(\vec r) = b_1 (x_1) b_2(x_2) b_3(x_3)$
-      \item $- \frac{b_1''(x_1)}{b_1 (x_1)} - \frac{b_2''(x_2)}{b_2 (x_2)}  - \frac{b_3''(x_3)}{b_3 (x_3)} = \lambda$
-      \item Aufteilen des Problems: \\
-            $- \frac{b_1''(x_1)}{b_1 (x_1)} = \lambda_1$ \\
-            $- \frac{b_2''(x_2)}{b_2 (x_2)} = \lambda_2$ \\
-            $- \frac{b_3''(x_3)}{b_3 (x_3)} = \lambda_3$
-      \item Lösungsansatz für $b_1, b_2, b_3$: \\
-            $b_j (x_j) = A_j \sin(k_j x_j) + B_j \cos (k_j x_j)$ mit $k_j = \sqrt{\lambda_j}$
-      \item $\Ra B_j = 0$ und $k_j L_j = n_j \pi$
-      \item Eigenfunktionen lauten: \\
-            $b_j ( x_j ) = A_j \sin (n_j \frac{\pi}{L_j} x_j)$
-      \item Normiere die Eigenfunktionen: \\
-            $1 \overset{!}{=} \int \limits_0^{L_k} b_j (x_j)^2 \diff x_j$
-\end{itemize}
-
-Die Greenfunktion lautet nun: \\
-$G(\vec r, \vec r') = \sum \limits_{n_1, n_2 , n_3 \in \mathbb N} b_{n_1 n_2 n_3} (\vec r ) \frac{1}{\lambda_{n_1}\lambda_{n_2}\lambda_{n_3}} b_{n_1 n_2 n_3} (\vec r' )$
 %TODO S.52 Skript Lösungen der Laplace-Glg.
-\subsection*{Spiegelladungsmethode}
-Konstruktion eines Ersatzproblems durch Spiegelung der negierten Ladung an einer ebenen leitenden Randfläche\\
-%TODO S.63 Bild
-\begin{align*}
-      G_{\text{Halb}}(\vec r, \vec r') = \frac{1}{4 \pi \varepsilon} \left( \frac{1}{\norm{\vec r - \vec r'}} - \frac{1}{\norm{\vec r - \vec r'^*}}\right)
-\end{align*}
-Mit $\vec r'$: Position der Ladung, $\vec r'^*$: Position der gespiegelten Ladung. 
-Eventuell müssen die gespiegelten Ladungen wieder gespiegelt werden (möglicherweise unendlich oft), bis sich alles ausgleicht.
+
+\begin{sectionbox}
+      \subsubsection{Spiegelladungsmethode}
+      Konstruktion eines Ersatzproblems durch Spiegelung der negierten Ladung an einer ebenen leitenden Randfläche. Die Lösung im gespiegelten Raum wird verworfen. \\
+      \begin{align*}
+            G_{\text{Halb}}(\vec r, \vec r') = \frac{1}{4 \pi \epsilon} \left( \frac{1}{\norm{\vec r - \vec r'}} - \frac{1}{\norm{\vec r - \vec r'^*}}\right)
+      \end{align*}
+      Mit $\vec r'$: Position der Ladung, $\vec r'^*$: Position der gespiegelten Ladung.
+      Eventuell müssen die gespiegelten Ladungen wieder gespiegelt werden (möglicherweise unendlich oft), bis sich alles ausgleicht.
+
+      \begin{equation*}
+            \varphi(\vec r) = \iiint\limits_\Omega G_{\text{Halb}}(\vec r, \vec r')\rho(\vec r')dv'
+      \end{equation*}
+      TODO: Weitere Greenfunktionen für andere Anordnungen
+\end{sectionbox}
+
 
 \subsection*{Multipolentwicklung}
-Coulomb-Integral: $\Phi(\vec r) = \int_{\R^3} G_{\ir vac}(\vec r, \vec r')\rho(\vec r') \diff^3 \vec r' = \frac{1}{4\pi\varepsilon_0}\int_{\R^3}  \frac{\rho(\vec r)}{\abs{\vec r - \vec r'}}\diff v'$\\
+Coulomb-Integral: $\Phi(\vec r) = \int_{\R^3} G_{\ir vac}(\vec r, \vec r')\rho(\vec r') \diff^3 \vec r' = \frac{1}{4\pi\epsilon_0}\int_{\R^3}  \frac{\rho(\vec r)}{\abs{\vec r - \vec r'}}\diff v'$\\
 Vereinfachung der Integraldarstellung durch Taylorentwicklung des Integralkerns $\frac{1}{\abs{\vec r - \vec r'}}$ unter der Annahme $\abs{\vec r'} < \abs{\vec r}$:
-$\Phi(\vec r) = \frac{1}{4\pi\varepsilon_0}\frac{1}{r}Q + \frac{1}{4\pi\varepsilon_0}\frac{\vec r  \vec p}{r^3} \mp \hdots$
+$\Phi(\vec r) = \frac{1}{4\pi\epsilon_0}\frac{1}{r}Q + \frac{1}{4\pi\epsilon_0}\frac{\vec r  \vec p}{r^3} \mp \hdots$
 
+\subsubsection{TODO: S.93: Dielektrische Kugel im homogenen elektrischen Feld}
 
 \subsection{Stationäre Ströme und RWP}
 Einflüsse: Drift, Diffusion, Hall-Effekt, Seebeck-Effekt\\

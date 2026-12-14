@@ -28,3 +28,17 @@
         \end{array}$
 }
 $r=|z|=\sqrt{a^2+b^2}\quad\varphi=\arg(z)=\begin{cases}+\arccos \left( \frac{a}{r}\right),  & b\ge0   \\  -\arccos \left( \frac{a}{r}\right), & b<0\end{cases}$
+
+\begin{sectionbox}
+    \subsubsection{Legendre-Polynome}
+    $P_0(x) = 1 \quad P_1(x) = x \quad P_2(x) = \frac{1}{2}(3x^2-1)$ \\
+    \begin{equation*}
+        P_n(x) = \frac{1}{2^nn!}\frac{d^n(x^2-1)^n}{dx^n}
+    \end{equation*}
+    
+    \textbf{Orthogonalitätsrelation}
+    \begin{align*}
+        \int_{-1}^1 P_n(x)P_{n'}(x)dx & =\frac{2}{2n+1}\delta_{nn'} \\
+        \int_0^\pi P_n(\cos\theta)P_{n'}(\cos\theta)\sin\theta d\theta & = \frac{2}{2n+1}\delta_{nn'}
+    \end{align*}
+\end{sectionbox}
