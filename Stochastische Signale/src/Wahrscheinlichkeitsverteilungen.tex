@@ -17,6 +17,7 @@
         \item $F_X(x)$ monoton wachsend und rechtsseitig stetig: \\
               $\lim_{h\rightarrow 0^+}F_X(x + h)=F_X(x)$
         \item $F_X(x) \ge 0$
+        \item $F_X(x)$ stückweise konstant $\Leftrightarrow$ diskreter Anteil
     \end{itemize}
 \end{sectionbox}
 
@@ -148,9 +149,13 @@ Problem z.B.: Diskretes Ereignis für $t = 0$ und stetige Ereignisse für $t > 0
     \end{emphbox}
 \end{sectionbox}
 
-TODO: Linearer Fall separat
-
 \subsection{Stetige Funktionen von Zufallsvariablen}
+\begin{sectionbox}
+    \subsubsection{Lineare Funktion $Y=aX+b$}
+    \begin{equation*}
+        f_Y(y) = \frac{1}{|a|}f_X\left(\frac{y-b}{a}\right)
+    \end{equation*}
+\end{sectionbox}
 \begin{sectionbox}
     \subsubsection{Streng monoton steigende/fallende Funktion $Y=g(X)$}
     \begin{equation*}

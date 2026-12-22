@@ -17,7 +17,7 @@
         \item[(Auto-)Korrelationsfolge] $\forall i,j: \E[X_iX_j]=r_X(i,j)$
         \item[Kovarianzfolge] $\forall i,j: \Cov[X_i,X_j] = c_X(i,j)$
     \end{description}
-    Um diese Folgen zu bestimmen muss man das Experiment oft durchführen 
+    Um diese Folgen zu bestimmen muss man das Experiment oft durchführen
     (z.B. Ofentemperatur nach $i=30$ Minuten beim Aufheizen. Man führt das Experiment oft durch und erhält einen Erwartungswert für $X_{30}$)
 \end{sectionbox}
 
@@ -26,13 +26,16 @@
     Verschieben aller Folgenelemente um $k$ ist identisch. Es gilt $\forall d,k$ \begin{equation*}
         f_{X_{i_1},...,X_{i_d}}(x_1,...,x_d) = f_{X_{i_1+k},...,X_{i_d+k}}(x_1,...,x_d)
     \end{equation*}
+    $X_i$ muss mindestens die gleiche Verteilung haben $\forall i$
 
     \subsubsection*{Wide-Sense-Stationary (WSS-Eigenschaft)}
+    Alle $X_i$ müssen nicht die gleiche Verteilung haben
     \begin{itemize}
         \item $\mu_X(i) = \mu_X(i + k) \forall i,k \Leftrightarrow \mu_X$ konstant
         \item $\sigma_X^2(i) = \sigma_X^2(i + k) \forall i,k \Leftrightarrow \sigma_X$ konstant
-        \item $c_X(i,j) = c_X(i+k,j+k) \forall i,j,k \Rightarrow c_X$ abhängig von der Differenz $j-i$. \\
-            Mit $k=-j$ folgt: $c_X(i,j)=c_X(i-j,0)=c_X(i-j)$
+        \item $c_X(i,j) = c_X(i+k,j+k) \forall i,j,k \Rightarrow c_X$ abhängig von der Differenz $i-j$. \\
+              Mit $k=-j$ folgt: $c_X(i,j)=c_X(i-j,0)=c_X(i-j)$
+        \item $r_X(i,j) = r_X(i+k,j+k) \forall i,j,k \Rightarrow r_X$ abhängig von der Differenz $i-j$ wie oben.
     \end{itemize}
 \end{sectionbox}
 
@@ -46,12 +49,54 @@
         \item $S_n$ beschreibt die Position (z.B. des Roboters) nach $n$ Schritten
         \item Für $n$ gerade sind wir immer auf geraden Punkten
     \end{itemize}
-    
+
     $\E[X_i] = (2p-1)\delta \qquad \Var[X_i] = 4p(1-p)\delta^2$ \\
     $\E[S_n] = n(2p-1)\delta \qquad \Var[S_n] = 4np(1-p)\delta^2$ \\
     Mit Rechtsschritte $r = \frac{n+k}{2}$ und Linksschritte $l=\frac{n-k}{2}$ folgt
     \begin{equation*}
         P(\{S_n = k\}) = \vect{n \\ \frac{n+k}{2}} p^{\frac{n+k}{2}}(1-p)^{\frac{n-k}{2}}
     \end{equation*}
-    
+
+\end{sectionbox}
+
+\subsection{Konvergenz}
+Der arithmetische Mittelwert einer ZV $X$ mir Realisierungen $x_1,...,x_n$ konvergiert zum Erwartungswert. \begin{equation*}
+    \lim\limits_{n\rightarrow\infty}\frac{1}{n}\sum_{i=1}^{n}x_i=\E[X]
+\end{equation*}
+Statt $n$ Beobachtungen einer ZV betrachten wir $n$ i.i.d. ZV mit jeweils einer Beobachtung.
+TODO: S. 148 itemize
+\begin{sectionbox}
+    \subsubsection{fast sichere Konvergenz (almost sure)}
+    \begin{equation*}
+        P\left(\left\{ \omega : \lim\limits_{n\rightarrow\infty}X_n(\omega)=X(\omega)\right\}\right) \quad \forall\omega\in\Omega \qquad X_n \overset{\text{a.s.}}{\rightarrow}X
+    \end{equation*}
+
+    \subsubsection{in Wahrscheinlichkeit (in probability)}
+    Wahrscheinlichkeit, dass ein Fehler größer als $\epsilon$ ist geht gegen $0 \, \forall \epsilon>0$
+    \begin{equation*}
+        P\left(\left\{\lim\limits_{n\rightarrow\infty}|X_n-X| > \epsilon\right\}\right) = 0 \quad \forall\epsilon > 0 \qquad X_n \overset{\text{p.}}{\rightarrow} X
+    \end{equation*}
+
+    \subsubsection{im quadratischen Mittel (in mean square)}
+    \begin{equation*}
+        \lim\limits_{n\rightarrow\infty}\E\left[(X_n-X)^2\right]=0 \qquad X_n \overset{\text{m.s.}}{\rightarrow} X
+    \end{equation*}
+
+    \subsubsection{in Verteilung (in distribution)}
+    \begin{equation*}
+        \lim\limits_{n\rightarrow\infty}F_{X_n}(x) = F_X(x) \qquad X_n \overset{\text{i.d.}}{\rightarrow} X
+    \end{equation*}
+    oder punktweise Konvergenz der charakteristischen Funktionen
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsubsection{Markow-Ungleichung}
+    \begin{equation*}
+        P(\{|X| \ge \alpha\}) \le \frac{1}{\alpha}\E[|X|]
+    \end{equation*}
+
+    \subsubsection{Tschebyschow-Ungleichung}
+    \begin{equation*}
+        P(\{|X-\E[X]| \ge \alpha\}) \le \frac{1}{\alpha^2}\Var[X]
+    \end{equation*}
 \end{sectionbox}

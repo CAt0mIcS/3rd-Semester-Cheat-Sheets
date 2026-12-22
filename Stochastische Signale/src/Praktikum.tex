@@ -6,7 +6,8 @@
         x.reshape(row, col)              & \textsl{x} wird zu \textsl{row $\times$ col} Matrix. Für \textsl{row $=-1$} wird die Menge an Zeilen automatisch bestimmt \\
         x.T                              & Transponiert \textsl{x}. Keine Wirkung bei Spaltenvektoren                                                                \\
         x.shape                          & Gibt Tupel mit (\textsl{rows}, \textsl{cols}) von \textsl{x} zurück                                                       \\
-        np.sign(num/vect)                          & Gibt $+1$ für positive Werte und $-1$ für negative Werte zurück \\
+        np.sign(num/vect)                & Gibt $+1$ für positive Werte und $-1$ für negative Werte zurück                                                           \\
+        np.where(y $>$ 0.5, 1, 0)        & Gibt einen Vektor der gleichen Länge wie \textsl{y} zurück mit $1$ falls der zugeh. Wert $> 0.5$ und $0$ sonst
     \end{tabularx}
 \end{sectionbox}
 
@@ -31,9 +32,36 @@
 \begin{sectionbox}
     \textsl{edges = np.arange(-128, 129) / 128}: Erstellt Klassengrenzen von $-1$ bis $1$ mit Klassenbreite $1/128$ \\ \\
     \begin{tabularx}{\linewidth}{@{}>{\slshape}l@{\hspace{1em}}X@{}}
-        plt.hist(x, bins(=edges evtl.),                                                                                                                                                                                                                                        \\
+        plt.hist(x, bins(=edges evtl.),                                                                                                                                                                                                                                                                            \\
         density=False)        & Erstellt (für \textsl{density = False}) nicht-normiertes Histogram von \textsl{x}. \textsl{bins} ist ein Vektor (z.B. $[0, 0.1, 0.2, ..., 1]$), wobei ein \textsl{x}-Wert in einen der Bereiche eingeordnet wird $\rightarrow$ Menge an Balken. Diese Variante schätzt Verteilungn \\
-        pdf = scipy.stats.                                                                                                                                                                                                                                                     \\
+        pdf = scipy.stats.                                                                                                                                                                                                                                                                                         \\
         Verteilung.pdf(edges) & Erstellt die $y$-Werte für eine bestimmte Wahrscheinlichkeitsverteilung (z.B. \textsl{uniform}). \textsl{edges} ist der Bereich (analog zum $t$-Vektor in MATLAB). Diese Variante gibt uns den Graph der exakten Verteilung
     \end{tabularx}
 \end{sectionbox}
+
+\subsection{Detektoren}
+Mit $S$: Sendesymbol $j$, $R$: Empfangenes Symbol $i$
+
+\begin{description}
+    \item[a-priori-W'keit $P(\{S=j\})$] W'keit, dass $j$ gesendet wird, \emph{bevor}
+          etwas empfangen wurde. Kennt nur die Verteilung von $S$, berücksichtigt
+          $\{R=i\}$ nicht.
+    \item[Übergangsw'keit / Likelihood $P(\{R=i\}|\{S=j\})$] Wie gut erklärt die
+          Hypothese \glqq $j$ gesendet\grqq{} die Beobachtung $\{R=i\}$? Beschreibt nur den Kanal.
+    \item[a-posteriori-W'keit $P(\{S=j\}|\{R=i\})$] W'keit, dass $j$ gesendet wurde,
+          \emph{nachdem} $\{R=i\}$ beobachtet wurde: bevorzugt Symbole mit großer
+          Übergangsw'keit \emph{und} großer a-priori-W'keit.
+\end{description}
+
+\subsubsection{Maximum Likelihood (ML) Detektor}
+Ignoriert die a-priori-Verteilung (die Sendesymbole werden als gleichverteilt angenommen, kein Wissen über die Eingangsverteilung). Entscheidet nach \begin{equation*}
+    \hat s_{\ir ML}(r) = \argmax_{\hat s \in \Omega_S}f_{R|S}(r|\hat s)
+\end{equation*}
+
+\subsubsection{Maximum-A Posteriori (MAP) Detektor}
+Minimiert die Fehlerw'keit. Arbeitet mit Wissen über die Eingangsverteilung \begin{equation*}
+    \hat s_{\ir MAP}(r) = \argmax_{\hat s \in \Omega_S} p_{S|R}(\hat s | r) = \argmax_{\hat s \in \Omega_S} f_{R|S}(r|\hat s)P_S(\hat s)
+\end{equation*}
+
+
+Bei gleichverteilten Sendesymbolen gilt ML = MAP.

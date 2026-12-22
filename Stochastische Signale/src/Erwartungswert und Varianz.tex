@@ -1,17 +1,25 @@
 \begin{sectionbox}
     \subsubsection{Korrelation}
     Man sagt, dass $r_{XY}=\E[XY]$ die \textbf{Korrelation} von $X$ und $Y$ ist.
-    $X,Y$ sind unkorreliert, g.d.w $\E[XY]=\E[X]\E[Y] \Leftrightarrow \Cov[X,Y]=0$ \\
+    $X,Y$ sind unkorreliert, g.d.w $r_{XY}=\mu_X\mu_Y \Leftrightarrow c_{XY}=0$ \\
     \begin{tabular*}{\linewidth}{ll}
-        $X,Y$ sto. unabh. & $\Rightarrow \Cov[X,Y]=0$ \\
-        & $\Rightarrow \E[XY]=\E[X]\E[Y]$
+        $X,Y$ sto. unabh. & $\Rightarrow c_{XY}=0$ \\
+        & $\Rightarrow r_{XY}=\mu_X\mu_Y$
     \end{tabular*}
-    Die Umkehrungen gelten nicht!
+    Die Umkehrungen gelten nicht! \\
+
+    \textbf{Unkorreliertheit} bedeutet, dass die beste Gerade um $Y$ durch $X$ zu aproximieren waagrecht ist. $X$ enthält keine lineare Information über $Y$ \\
+    \textbf{Korreliertheit} bedeutet es gibt einen linearen Trend zwischen $X$ und $Y$. Die Gerade in $X$ schätzt $Y$ echt besser als  die Konstante $\mu_Y$ \\
+
+    \paragraph{Korrelationskoeffizient} Normierte Kovarianz. Ändert sich durch Verschiebung oder pos. Skalierung nicht
+    \begin{equation*}
+        \rho_{XY} = \frac{c_{XY}}{\sigma_X\sigma_Y}
+    \end{equation*}
 \end{sectionbox}
 
 \begin{sectionbox}
     \subsubsection{Orthogonalität}
-    $X,Y$ orthogonal, wenn $\E[XY]=0$
+    $X,Y$ orthogonal, wenn $r_{XY}=0$
 \end{sectionbox}
 
 \subsection{Erwartungwert}
@@ -63,7 +71,9 @@ Streuung um den Erwartungswert. Mittlere quadratische Abweichung um den Erwartun
     \subsubsection{Kovarianz}
     \begin{emphbox}
         \begin{equation*}
-            \Cov[X,Y]=\E[(X-\E[X])(Y-\E[Y])]=\E[XY]-\E[X]\E[Y]
+            \resizebox{.98\hsize}{!}{
+                $\displaystyle c_{XY} = \Cov[X,Y]=\E[(X-\E[X])(Y-\E[Y])]=r_{XY}-\mu_X\mu_Y$
+            }
         \end{equation*}
     \end{emphbox}
 
@@ -83,19 +93,19 @@ Streuung um den Erwartungswert. Mittlere quadratische Abweichung um den Erwartun
     \begin{emphbox}
         \textsl{Finde $a$, $b$, sodass der Erwartungswert des mittleren quadratischen Fehlers (mean squared error) minimal wird}
         \begin{align*}
-             & MSE(a,b) = \E\left[(Y-\hat Y)^2\right]=         \\
+             & MSE(a,b) = \E\left[(Y-\hat Y)^2\right]=                               \\
              & \E\left[Y^2\right]-2a\E[XY]-2b\E[Y]+a^2E\left[X^2\right]+2ab\E[X]+b^2
         \end{align*}
     \end{emphbox}
 
     Mit Ableiten nach $a$ und $b$ und Ableitung = $0$ folgt
     \begin{equation*}
-        a=\frac{\Cov[X,Y]}{\Var[X]} \quad b = -\frac{\Cov[X,Y]}{\Var[X]}\E[X] + \E[Y]
+        a=\frac{c_{XY}}{\sigma^2_X} \qquad b = -\frac{c_{XY}}{\sigma^2_X}\mu_X + \mu_Y
     \end{equation*}
 
-    Mit normalisierten ZVs folgt
+    Mit normalisierten ZVs folgt (TODO: Normalisierung/Standardisierung genauer)
     \begin{equation*}
-        \hat Y^{(N)}=\underbrace{\Cov\left[X^{(N)}, Y^{(N)}\right]}_{p_{XY}: \text{ Korrelationskoeffizient}}\left(X^{(N)} - \E\left[^{(N)}\right]\right) + \E\left[Y^{(N)}\right]
+        \hat Y^{(N)}=\rho_{XY} \left(X^{(N)} - \E\left[X^{(N)}\right]\right) + \E\left[Y^{(N)}\right]
     \end{equation*}
 \end{sectionbox}
 
@@ -118,6 +128,7 @@ Streuung um den Erwartungswert. Mittlere quadratische Abweichung um den Erwartun
     \end{emphbox}
 
     \textbf{Eigenschaften}
+    TODO: Wie geht k-ter Moment bei W'keitserzeigender Fkt.?
     \begin{itemize}
         \item Inverse Transformation \begin{equation*}
                   p_X(k) = \left.\frac{1}{k!}\frac{d^kG_X(z)}{dz^k}\right|_{z=0}
@@ -149,8 +160,8 @@ Streuung um den Erwartungswert. Mittlere quadratische Abweichung um den Erwartun
                   M_X(s)=\E\left[\sum_{k=0}^\infty \frac{s^kX^k}{k!}\right]=\sum_{k=0}^\infty \frac{s^k}{k!}\E\left[X^k\right]
               \end{equation*}
         \item \begin{equation*}
-                E\left[X^k\right] = \left.\frac{d^kM_X(s)}{ds^k}\right|_{s=0}
-            \end{equation*}
+                  E\left[X^k\right] = \left.\frac{d^kM_X(s)}{ds^k}\right|_{s=0}
+              \end{equation*}
     \end{itemize}
 \end{sectionbox}
 
@@ -167,8 +178,8 @@ Streuung um den Erwartungswert. Mittlere quadratische Abweichung um den Erwartun
     \textbf{Eigenschaften}
     \begin{itemize}
         \item \begin{equation*}
-                \E\left[X^k\right] = \left.\frac{1}{j^k} \frac{d^k\varphi_X(\omega)}{d\omega^k}\right|_{\omega=0}
-            \end{equation*}
+                  \E\left[X^k\right] = \left.\frac{1}{j^k} \frac{d^k\varphi_X(\omega)}{d\omega^k}\right|_{\omega=0}
+              \end{equation*}
         \item $S=X+Y$ sto. unabh.: $\varphi_S(\omega) = \varphi_X(\omega)\varphi_Y(\omega)$
     \end{itemize}
 \end{sectionbox}

@@ -37,7 +37,7 @@
 
 \subsection{Greenfunktion $G$ - Umkehrung von $\div(\epsilon \nabla\cdot)$}
 Lösung des RWP mit homogenen Randbedingungen und Raumladungsdichte $\rho(\vec r) = \delta(\vec r - \vec r')$ (Einheitspunktladung bei $\vec r'$) \begin{equation*}
-      \div(\epsilon\nabla G)=-\delta(\vec r - \vec r '), \quad \Delta\varphi = -\frac{\rho}{\epsilon} \Rightarrow \varphi = \int_\Omega G(\vec r, \vec r')\rho(\vec r')dv'
+      \div(\epsilon\nabla G)=-\delta(\vec r - \vec r'), \quad \Delta\varphi = -\frac{\rho}{\epsilon} \Rightarrow \varphi = \int_\Omega G(\vec r, \vec r')\rho(\vec r')dv'
 \end{equation*}
 
 
@@ -133,8 +133,9 @@ Lösung des RWP mit homogenen Randbedingungen und Raumladungsdichte $\rho(\vec r
 \end{sectionbox}
 
 \begin{sectionbox}
-      \subsubsection{Konforme Abbildung - 2D, Elektronen auf Linien $u=const.$}
-      TODO
+      \subsubsection{Konforme (holomorphe) Abbildung - 2D, Elektronen auf Linien $u=const.$}
+      2D-Querschnitt eines Randwertproblems in der komplexen $z$-Ebene ($z=x+jy$) ($z$ ist nicht die Raumrichtung, sondern $z\in\mathbb C$) wird in eine andere komplexe Ebene $w=u+jv$ durch eine Funktion $f(z)=u(x,y) + jv(x,y)$ projeziert (Cauchy-Riemann DGLs)
+
 \end{sectionbox}
 
 
@@ -199,10 +200,75 @@ Lösung des RWP mit homogenen Randbedingungen und Raumladungsdichte $\rho(\vec r
 \end{sectionbox}
 
 
-\subsection*{Multipolentwicklung}
-Coulomb-Integral: $\Phi(\vec r) = \int_{\R^3} G_{\ir vac}(\vec r, \vec r')\rho(\vec r') \diff^3 \vec r' = \frac{1}{4\pi\epsilon_0}\int_{\R^3}  \frac{\rho(\vec r)}{\abs{\vec r - \vec r'}}\diff v'$\\
-Vereinfachung der Integraldarstellung durch Taylorentwicklung des Integralkerns $\frac{1}{\abs{\vec r - \vec r'}}$ unter der Annahme $\abs{\vec r'} < \abs{\vec r}$:
-$\Phi(\vec r) = \frac{1}{4\pi\epsilon_0}\frac{1}{r}Q + \frac{1}{4\pi\epsilon_0}\frac{\vec r  \vec p}{r^3} \mp \hdots$
+\begin{sectionbox}
+      \subsubsection{Multipolentwicklung}
+      Näherung für $\varphi(\vec r)=\iiint G(\vec r, \vec r')\rho(\vec r') dv'$ im Freiraum, weit weg von einer räumlich begrenzten Ladungsverteilung, durch Reihenentwicklung der Freiraum-Greenfunktion $G_{\ir Vac}(\vec r,\vec r')=\frac{1}{4\pi\epsilon_0|\vec r-\vec r'|}$ für $r>r'$.
+
+      \begin{enumerate}
+      \item Ansatz: Entwicklung des Abstands für $r>r'$ ($\alpha$: Winkel zwischen $\vec r$ und $\vec r'$):
+      \begin{equation*}
+            \frac{1}{|\vec r-\vec r'|}=\frac{1}{r}\sum_{n=0}^{\infty}\left(\frac{r'}{r}\right)^n P_n(\cos\alpha)
+      \end{equation*}
+      mit $\cos\alpha=\frac{\vec r\cdot\vec r'}{r r'}=\cos\theta\cos\theta'+\sin\theta\sin\theta'\cos(\varphi-\varphi')$. Einsetzen in $\Phi=\iiint_V G\rho dv'$ trennt Beobachtungs- und Quellkoordinaten:
+      \begin{equation*}
+            \Phi(\vec r)=\frac{1}{4\pi\epsilon_0}\sum_{n=0}^{\infty}\frac{1}{r^{n+1}}\iiint_V r'^n P_n(\cos\alpha) \rho(\vec r') dv'
+      \end{equation*}
+      \begin{equation*}
+            \Phi(\vec r)\approx\frac{1}{4\pi\epsilon_0}\left(\underbrace{\frac{Q}{r}}_{\text{Monopol}}+\underbrace{\frac{\vec r\cdot\vec p}{r^3}}_{\text{Dipol}}+\underbrace{\frac{1}{2r^5}\sum_{i,j}Q_{ij} x_ix_j}_{\text{Quadrupol}}+\dots\right)
+      \end{equation*}
+      \item Monopolmoment (0. Ordnung) = Gesamtladung:
+      \begin{equation*}
+            Q=\iiint_V\rho(\vec r') dv'
+      \end{equation*}
+      \begin{itemize}
+            \item Gleich viel positive wie negative Ladung (z.B. nach Spiegelung): $Q=0$ ohne Rechnung
+            \item Homogener Körper: $Q=\rho_0V$
+      \end{itemize}
+      \item Dipolmoment (1. Ordnung), komponentenweise berechnen:
+      \begin{equation*}
+            \vec p=\iiint_V\rho(\vec r') \vec r' dv',\qquad p_i=\iiint_V\rho(\vec r') x_i' dv'
+      \end{equation*}
+      \item Nur falls $Q=0$ und $\vec p=\vec 0$ oder explizit gefragt: Quadrupolmoment (2. Ordnung)
+      \begin{equation*}
+            Q_{ij}=\iiint_V\rho(\vec r')\left(3x_i'x_j'-r'^2\delta_{ij}\right)dv'
+      \end{equation*}
+      \begin{itemize}
+            \item Symmetrisch: $Q_{ij}=Q_{ji}$ (6 unabhängige Elemente)
+            \item Spurfrei: $Q_{11}+Q_{22}+Q_{33}=0$ (Kontrolle bzw. ein Element sparen)
+      \end{itemize}
+      \item Dominierender Term: Der $n$-te Term fällt mit $1/r^{n+1}$ ab, für $r\gg r'_{\max}$ reicht die niedrigste nicht verschwindende Ordnung:
+      \begin{itemize}
+            \item $Q\neq0$: Monopol, $\Phi\approx\frac{Q}{4\pi\epsilon_0 r}$
+            \item $Q=0$, $\vec p\neq\vec 0$ (z.B. $\pm$ Ladungen räumlich getrennt): Dipol
+            \item $Q=0$, $\vec p=\vec 0$ (z.B. zwei entgegengesetzte Dipole): Quadrupol
+      \end{itemize}
+      \item Kontrolle und Gültigkeitsbereich:
+      \begin{itemize}
+            \item RB einsetzen: $\Phi\to0$ für $r\to\infty$, $\Phi=0$ auf der Spiegelebene (Dipol senkrecht zur Ebene $\Rightarrow$ $\vec r\cdot\vec p=0$ auf der Ebene)
+            \item Nur gültig für $r>r'_{\max}$, gute Näherung für $r\gg r'_{\max}$
+            \item Nach Spiegelung nur im ursprünglichen Lösungsgebiet gültig (z.B. $x\ge0$), da dort die Ladungsverteilung nicht verändert wurde
+      \end{itemize}
+      \end{enumerate}
+
+      \paragraph{Sonderfall $z$-Achse (Legendre-Form)} Direkt über $P_n$ statt über die Momente:
+      \begin{itemize}
+      \item Ladung auf der $z$-Achse (Linienladung $\lambda(z')$): $r'^n P_n(\cos\alpha)=z'^n P_n(\cos\theta)$, gilt auch für $z'<0$
+      \begin{equation*}
+            \Phi(r,\theta)=\frac{1}{4\pi\epsilon_0}\sum_{n=0}^{\infty}\frac{P_n(\cos\theta)}{r^{n+1}}\int z'^n \lambda(z') dz'
+      \end{equation*}
+      \item Beobachtungspunkt auf der $z$-Achse ($z>0$): $r=z$, $\alpha=\theta'$
+      \begin{equation*}
+            \Phi(z)=\frac{1}{4\pi\epsilon_0}\sum_{n=0}^{\infty}\frac{1}{z^{n+1}}\iiint_V r'^n P_n(\cos\theta') \rho(\vec r') dv'
+      \end{equation*}
+      \item $\lambda$ bzw. $\rho$ gerade in $z'$ $\Rightarrow$ nur gerade $n$, ungerade $\Rightarrow$ nur ungerade $n$
+      \end{itemize}
+
+      \paragraph{Bemerkungen}
+      \begin{itemize}
+      \item Ursprung: Nur das niedrigste nicht verschwindende Moment ist unabhängig vom Ursprung. Bei Verschiebung um $\vec d$ gilt $\vec p\to\vec p-Q\vec d$ $\Rightarrow$ Ursprung wie in der Aufgabe vorgegeben verwenden
+      \item Wenige Punktladungen: alternativ direkt $\Phi=\sum_i\frac{q_i}{4\pi\epsilon_0|\vec r-\vec r_i|}$ mit $\frac{1}{|\vec r-\vec r_i|}\approx\frac{1}{r}+\frac{\vec r\cdot\vec r_i}{r^3}$ (Binomialnäherung), liefert dasselbe
+      \end{itemize}
+\end{sectionbox}
 
 \subsubsection{TODO: S.93: Dielektrische Kugel im homogenen elektrischen Feld}
 

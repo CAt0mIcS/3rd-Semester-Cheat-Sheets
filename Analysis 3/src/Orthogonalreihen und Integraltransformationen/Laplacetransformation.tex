@@ -95,9 +95,10 @@
         x'(t) = Ax(t) + b(t), \quad x(0) = x_0
     \end{equation*}
     hat die Lösung
-    \begin{equation*}
-        x(t)=e^{tA}x_0 + \int_0^t e^{(t-\tau)A}b(\tau)\diff\tau
-    \end{equation*}
+    \begin{align*}
+        X(s) & = \underbrace{(sI-A)^{-1}}_{\text{Resolvente von } A}(x_0 + B(s)) \\
+        x(t) & = e^{tA}x_0 + \int_0^t e^{(t-\tau)A}b(\tau)\diff\tau
+    \end{align*}
 \end{sectionbox}
 
 \subsection{Matrixwerte Reihen}
