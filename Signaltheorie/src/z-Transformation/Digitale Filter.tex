@@ -1,0 +1,53 @@
+\begin{description}
+    \item[IIR-Filter] Infinite Impulse Response Filter (TODO: Was heißt das?), enthält Rückkopplung
+    \item[FIR-Filter] Finite Impulse Response Filter. Enthält keine Rückkopplung. Ordnung bestimmt Filtercharakteristik, je höher die Ordnung, desto größer der Abfall von tiefen zu hohen Frequenzen und desto mehr Nebenmaxima
+\end{description}
+
+\subsection{Differenzengleichungen}
+Jedes $z^{-1}$ im Filter verzögert den Zweig um eine Abtastperiode, z.B. $y[n] = x[n-1] \ZT \frac{1}{z}X(z)$
+
+\subsection{Übertragungsfunktion}
+\begin{emphbox}
+    \begin{equation*}
+        H(z) = \dfrac{b_0 + b_1z^{-1} + b_2z^{-2} + ...}{1 + a_1z^{-1} + a_2z^{-2} + ...}
+    \end{equation*}
+    mit $b_i$ Koeffizienten des nichtrekursiven Teils und $a_i$ Koeffizienten des rekursiven (rückgekoppelten) Teil. Null für FIR-Filter
+\end{emphbox}
+
+Periodisch in $\omega_s$, aber man kann ihn nur bis $\omega \le \frac{\omega_s}{2}$ anwenden, da Nyquist
+\begin{sectionbox}
+    \subsubsection{Digital zu Analog Übertragungsfunktion}
+    DODO: Wann darf man das?
+    \begin{equation*}
+        H(j\omega) = H(z=e^{sT}=e^{j\omega T})
+    \end{equation*}
+\end{sectionbox}
+
+TODO: Was heißt: Phase eines Filters
+TODO: FIR-Filter N-ter Ordnung Bedeutung $H(\omega/\omega_s)$
+
+\subsection{Bilineare Transformation}
+Überführung analoger ($H(s)$) zu digitaler Filter ($H(z)$) bei LTI-Systemen. Dadurch wird Aliasing vermieden
+
+\begin{sectionbox}
+    \subsubsection{Tustin-Formel}
+    TODO: Ist das was anderes als $z=e^{-sT}$, warum?
+    \begin{emphbox}
+        \begin{equation*}
+            \frac{1}{s} = \frac{2}{T}\frac{z-1}{z+1}
+        \end{equation*}
+    \end{emphbox}
+    Rekursive Integraldarstellung eines digitalen Filters \begin{align*}
+        y(t) & = \int_0^t x(t')dt'                             \\
+        y[n] & = y[n-1] + \frac{1}{2}T\left(x[n-1]+x[n]\right) \\
+        H(z) & = \frac{T}{2}\frac{1+z^{-1}}{1-z^{-1}}
+    \end{align*}
+
+    \paragraph{Anschauung in der $z$-Ebene} Die linke Halbebene wird ins Innere des Einheitskreises abgebildet. Für $\omega = 0$ sind wir bei $z=1$, für $\omega\rightarrow\infty$ gegen $z=-1$ von oben und für $\omega\rightarrow -\infty$ gegen $z=-1$ von unten
+    \begin{align*}
+        s & = \sigma+j\omega=\frac{2}{T}\frac{z-1}{z+1}=\frac{2}{T}\frac{u+jv-1}{u+jv+1}  \\
+          & =\frac{2}{T}\frac{u^2-1+v^2}{(u+1)^2+v^2} +j\frac{2}{T}\frac{2v}{(u+1)^2+v^2}
+    \end{align*}
+\end{sectionbox}
+
+TODO: Wie kommt man auf den Graphen für $|H(z)|$ bei digitalen Filtern (s. Teil 5 Min. 28) und warum setzen wir danach $z=e^{j\omega_D T}$

@@ -3,10 +3,42 @@ Diskrete Version der Laplace-Transformation.
 \begin{emphbox}
     \begin{align*}
         \mathcal Z[x[n]] & = \sum_{n=-\infty}^{\infty}x[n]z^{-n} \qquad z = e^{sT} & \text{allg.}  \\
-        \mathcal Z[x[n]] & = \sum_{n=0}^{\infty}x[n]z^{-n}                         & \text{kausal}
+        \mathcal Z[x[n]] & = \sum_{n=0}^{\infty}x[n]z^{-n}                         & \text{kausal} \\
+        x[n]             & = \frac{1}{2\pi j} \oint_C X(z) z^{n-1}dz
     \end{align*}
+    für Kurve $C$ im Konvergenzbereich des Signals in der $z$-Ebene und
     mit Abtastperiode $T$
 \end{emphbox}
+
+\subsection{Inverse z-Transformation}
+\begin{sectionbox}
+    \subsubsection{Integralkonvergenz}
+    \begin{equation*}
+        \sum_{n=-\infty}^\infty |x[n]r^{-n}| < \infty
+    \end{equation*}
+
+    \subsubsection{Residuensatz}
+    Für $k$-fache Polstelle $z_0$ gilt
+    \begin{equation*}
+        \resizebox{.9\linewidth}{!}{
+            $\left.\Res{X(z)z^{n-1}}\right|_{z=z_0} = \left.\frac{1}{(k-1)!}\left[\frac{d^{k-1}}{dz^{k-1}}\left((z-z_0)^kX(z)z^{n-1}\right)\right]\right|_{z=z_0}$
+        }
+    \end{equation*}
+    Für $k$ verschiedene Pole $z_k$ gilt \begin{equation*}
+        x[n] = \sum_{k=1}^{\infty}\left.\Res{X(z)z^{n-1}}\right|_{z=z_k}
+    \end{equation*}
+    $X(z)z^{n-1}$ hat immer einen Pol für $n=0 \Rightarrow X(z)z^{-1}$. Zuerst $x[0]$ mit allen Polen und dem Pol $z_k=0$ berechnen, dann $x[n] = x[0] + \sum \dots$
+
+    \subsubsection{Potenzreihenentwicklung}
+    Ist $X(z)$ ein Polynom in $z^{-1}$ (z.B. $X(z) = 3z^{-3} + 2z^{-1}$), dann sind die Koeffizienten die Abtastwerten von $x[n] = \{2, 0, 3\}$
+
+    \subsubsection{Nullstellenüberschuss}
+    Zuerst Polynomdivision. Bei Nullstellenüberschuss (mehr NS ($k=m-n > 0$) im Zähler als im Nenner) erzeugt eine bei $-kT$ beginnende Zeitfunktion $\Rightarrow$ antikausal. \\
+    Für $m=n$ ist $x[0]=0$
+
+    \subsubsection{Polstellenüberschuss}
+    Mehreren Polen als Nullstellen $k=n-m>0$ erzeugen eine um $kT$ nach rechts verschobenes Zeitsignal
+\end{sectionbox}
 
 \subsection{Konvergenz}
 \begin{sectionbox}
@@ -56,3 +88,17 @@ Der Rand des Einheitskreises in der $z$-Ebene entspricht der DFT
 \begin{equation*}
     \cos (z) = \sum_{n = 0}^{\infty} (-1)^n \frac{z^{2n}}{(2n)!} = \frac{e^{iz} + e^{-iz}}{2}\\
 \end{equation*}
+
+\begin{sectionbox}
+    \subsection{Wichtige Sätze}
+    \begin{itemize}
+        \item Anfangswertsatz analog zu Laplace
+        \item Endwertsatz \begin{equation*}
+                  \lim\limits_{z\rightarrow 1} (1-z^{-1})X(z) = x[\infty]
+              \end{equation*}
+        \item $x^*[n] \ZT X^*(z^*)$
+        \item $x[-n] \ZT X(z^{-1})$
+        \item $\Re{x[n]} \ZT \frac{1}{2}(X(z) + X^*(z^*))$
+        \item $\Im{x[n]} \ZT \frac{1}{2j}(X(z) - X^*(z^*))$
+    \end{itemize}
+\end{sectionbox}
