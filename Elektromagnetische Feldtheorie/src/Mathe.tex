@@ -16,7 +16,7 @@
     Magn. Feldkonst. & $\mu_0 = 4\pi \times \SI{e-7}{\henry\per\meter}$\\
 \end{tabular*}
 
-\subsection{Mathematik}
+\section{Mathematik}
 \hspace{-20pt}
 \scalebox{0.77}
 {
@@ -36,22 +36,95 @@ $z = x+jy$
                                                  \end{cases}
 \end{align*}
 
+\subsection{Koordinatentransformationen}
+\begin{equation*}
+    \begin{aligned}
+        \cos\varphi = \frac{x}{\sqrt{x^2+y^2}} \qquad \sin\varphi = \frac{y}{x^2+y^2} \\
+        \cos\theta = \frac{z}{\sqrt{x^2+y^2+z^2}} \qquad \sin\theta = \frac{\sqrt{x^2+y^2}}{\sqrt{x^2+y^2+z^2}}
+    \end{aligned}
+\end{equation*}
+
 
 \begin{sectionbox}
-    \subsubsection{Legendre-Polynome}
+    \subsubsection{Zylinderbasisvektoren}
+    \begin{equation*}
+        \vec e_\rho = \vect{\cos\varphi \\ \sin\varphi \\ 0} \qquad \vec e_\varphi = \vect{-\sin\varphi \\ \cos\varphi \\ 0} \qquad \vec e_z=\vec e_z
+    \end{equation*}
+    $\vec r = \rho\vec e_\rho(\varphi) + z\vec e_z$ \\
+    $\left|\vec r - \vec r'\right|^2 = \rho^2+\rho'^2-2\rho\rho'\cos(\varphi-\varphi')+(z-z')^2$
+
+    \subsubsection{Kugelbasisvektoren}
+    \begin{equation*}
+        \vec e_r = \vect {\sin\theta\cos\varphi \\ \sin\theta\sin\varphi \\ \cos\varphi} \quad \vec e_\theta = \vect{\cos\theta\cos\varphi \\ \cos\theta\sin\varphi \\ -\sin\theta} \quad \vec e_\varphi = \vect{-\sin\varphi \\ \cos\varphi \\ 0}
+    \end{equation*}
+    $\vec r = r\vec e_r(\theta, \varphi)$ \\
+    Mit $\gamma$: Winkel zwischen $\vec r$ und $\vec r'$ \\
+    $\left|\vec r - \vec r'\right|^2 = r^2+r'^2-2rr'\cos\gamma$ \\
+    $\cos\gamma = \sin\theta\sin\theta'\cos(\varphi-\varphi')+\cos\theta\cos\theta'$
+\end{sectionbox}
+
+\begin{sectionbox}
+    \subsubsection{Weg-, Flächen- und Volumenelemente}
+    \begin{tabular*}{\columnwidth}{l|l|l}
+        & \textbf{Zylinder} & \textbf{Kugel} \\ \hline
+
+        $\diff\vec r$ & $\vec e_\rho\diff \rho + \vec e_\varphi \rho\diff\varphi + \vec e_z\diff z$ & $\vec e_r\diff r + \vec e_\theta r\diff\theta + \vec e_\varphi r\sin\theta \diff \varphi$ \\ \hline
+
+        & $\vec e_\rho\rho\diff\varphi\diff z +$ & $\vec e_r r^2\sin\theta \diff\theta\diff\varphi +$ \\
+        $\diff\vec a$ & $\vec e_\varphi \diff \rho\diff z +$ & $\vec e_\theta r\sin\theta \diff r\diff \varphi +$ \\
+        & $\vec e_z\rho\diff \rho \diff\varphi$ & $\vec e_\varphi r \diff r \diff\theta$  \\ \hline
+
+        $dv$ & $r\diff r\diff \varphi \diff z$ & $r^2\sin\theta\diff r \diff \theta \diff \varphi$
+
+    \end{tabular*}
+\end{sectionbox}
+
+\subsection{Orthogonalitätsrelationen}
+\begin{sectionbox}
+    \subsubsection{Sinus}
+    $\Phi=0$ an beiden Rändern $x=0$ und $x=L$, $n,m\ge 1$
+    \begin{equation*}
+        \int_0^L\sin\left(\frac{n\pi}{L}x\right)\sin\left(\frac{m\pi}{L}x\right)\diff x = \frac{a}{2}\delta_{nm}
+    \end{equation*}
+
+    \subsubsection{Kosinus}
+    $\frac{\partial}{\partial n}\Phi=0$ an beiden Rändern $x=0$ und $x=L$
+    \begin{equation*}
+        \int_0^L\cos\left(\frac{n\pi}{L}x\right)\cos\left(\frac{m\pi}{L}x\right) \diff x = \begin{cases}
+            \frac{a}{2}\delta_{nm} & n,m \ge 1 \\
+            a                      & n=m=0
+        \end{cases}
+    \end{equation*}
+
+    \subsubsection{Azimut $\varphi$}
+    \begin{equation*}
+        \int_0^{2\pi}e^{jn\varphi}e^{-jm\varphi}\diff\varphi = 2\pi\delta_{nm}
+    \end{equation*}
+\end{sectionbox}
+
+\subsection{Legendre-Polynome}
+\begin{sectionbox}
     $P_0(x) = 1 \quad P_1(x) = x \quad P_2(x) = \frac{1}{2}(3x^2-1)$ \\
     \begin{equation*}
         P_n(x) = \frac{1}{2^nn!}\frac{d^n(x^2-1)^n}{dx^n}
     \end{equation*}
 
-    \textbf{Orthogonalitätsrelation}
+    \subsubsection{Orthogonalitätsrelation}
     \begin{align*}
         \int_{-1}^1 P_n(x)P_{n'}(x)dx                                  & =\frac{2}{2n+1}\delta_{nn'}  \\
         \int_0^\pi P_n(\cos\theta)P_{n'}(\cos\theta)\sin\theta d\theta & = \frac{2}{2n+1}\delta_{nn'}
     \end{align*}
 
-    \textbf{Eigenschaften}
+    \subsubsection{Eigenschaften}
     \begin{itemize}
         \item $P_n(-x) = (-1)^nP_n(x)$
     \end{itemize}
+\end{sectionbox}
+
+\subsection{Ableitung und Integral}
+\begin{sectionbox}
+    \subsubsection{Wichtige Ableitungen}
+    \begin{equation*}
+        \nabla_{\vec r}\left(\frac{1}{|\vec r - \vec r_0|}\right) = -\frac{\vec r - \vec r_0}{|\vec r - \vec r_0|^3}
+    \end{equation*}
 \end{sectionbox}

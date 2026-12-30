@@ -1,18 +1,32 @@
 \subsection{elektrische Feldgrößen}
-\subsubsection{Energie(dichte)}
-Energie die zum Aufbau dieser Ladungsverteilung nötig ist, wenn die Ladungen aus dem Unendlichen an ihre Position gebracht werden. Ladungen werden in einer bestimmten Reihenfolge gebracht, zuerst $q_1$, $q_2$, ..., $q_k$\\
-TODO: Genauer und Anwendung (s. ZÜ 3): \\
-$W_{el} = \sum\limits_{k=2}^N \Delta W_{el}^{(k)} = \frac{1}{8\pi\varepsilon} \sum\limits_{\scriptscriptstyle \begin{matrix}\scriptscriptstyle i,k=1 \\[-0.3em] \scriptscriptstyle i \ne k\end{matrix}}^N \frac{q_i q_k}{|\vec r_i - \vec r_k|} = \iiint\limits_V \iiint\limits_V \frac{\rho(\vec r) \rho(\vec r')}{|\vec r - \vec r'|} \diff^3 r \diff^3 r'=\frac{1}{2}\iiint_V \Phi(\vec r)\rho(\vec r)\diff^3 r$\\
-$\delta W_{el} = \iiint\limits_V \Phi(\vec r) \delta\rho(\vec r) \diff^3 r = \iiint\limits_V \vec E  \delta \vec D \diff^3 r$\\
+
+\begin{sectionbox}
+    \subsubsection{Energie(dichte)}
+    Energie die zum Aufbau dieser Ladungsverteilung nötig ist, wenn die Ladungen aus dem Unendlichen an ihre Position gebracht werden. Ladungen werden in einer bestimmten Reihenfolge gebracht, zuerst $q_1$, $q_2$, ..., $q_k$\\
+    $W_{el} = \sum\limits_{k=2}^N \Delta W_{el}^{(k)} = \frac{1}{8\pi\epsilon} \sum\limits_{\scriptscriptstyle \begin{matrix}\scriptscriptstyle i,k=1 \\[-0.3em] \scriptscriptstyle i \ne k\end{matrix}}^N \frac{q_i q_k}{|\vec r_i - \vec r_k|} = \frac{1}{8\pi\epsilon}\iiint\limits_V \iiint\limits_V \frac{\rho(\vec r) \rho(\vec r')}{|\vec r - \vec r'|} \diff^3 r \diff^3 r'=\frac{1}{2}\iiint_V \Phi(\vec r)\rho(\vec r)\diff^3 r$\\
+    $\delta W_{el} = \iiint\limits_V \Phi(\vec r) \delta\rho(\vec r) \diff^3 r = \iiint\limits_V \vec E  \delta \vec D \diff^3 r$\\
+
+    \textbf{Benötigte Energie, um $k$-te Ladung im Feld der $k-1$-ten Ladungen vom unendlichen an Ort $\vec r_k$ zu bewegen} \\
+    \begin{equation*}
+        \Delta W_{el} = q_k\frac{1}{4\pi\epsilon}\sum_{i=1}^{k-1}\frac{q_i}{|\vec r_k - \vec r_i|}
+    \end{equation*}
+    
+    \textbf{Bei gleichen Ladungen $q$}
+    \begin{enumerate}
+        \item Man zählt, wie oft ($n_i$) jeder Abstand ($d_i$) zu allen anderen Punktladungen vorkommt
+        \item $W_{el} = \frac{q^2}{4\pi\epsilon}\left(\frac{n_1}{d_1} + \frac{n_2}{d_2} + \dots + \frac{n_i}{d_i}\right)$
+    \end{enumerate}
+\end{sectionbox}
 
 
-Die Gesamtenergie einer Ladungsverteilung mit $n$ Ladungen besteht aus $\frac{1}{2}(n^2 + n)$ summierten Termen.\\
+
+Die Gesamtenergie einer Ladungsverteilung mit $n$ Ladungen besteht aus $\frac{1}{2}(n^2 - n)$ summierten Termen.\\
 \begin{tabular*}{\columnwidth}{@{\extracolsep\fill}lll@{}} \trule
     & \large Elektrisch & \large Magnetisch\\ \mrule
     & $\delta w_{\ir el} = \vec E  \delta \vec D$ & $\delta w_{\ir mag} = \vec H  \delta \vec B$\\
     Energiedichte: & \boxed{ w_{\ir el} = \int\limits_0^{\vec D} \vec E' \diff \vec D' } & \boxed{ w_{\ir mag} = \int\limits_0^{\vec B} \vec H' \diff \vec B' }\\ \mrule
-    $\begin{array}{@{}l} \text{Falls} \\ \varepsilon = \const \\ \mu = \const \end{array}$ &
-    $\begin{array}{@{}l} w_{\ir el} = \frac{1}{2} \vec E \vec D = \\ = \frac{\varepsilon}{2} \vec E^2 = \frac{1}{2\varepsilon} \vec D^2 \end{array}$ &
+    $\begin{array}{@{}l} \text{Falls} \\ \epsilon = \const \\ \mu = \const \end{array}$ &
+    $\begin{array}{@{}l} w_{\ir el} = \frac{1}{2} \vec E \vec D = \\ = \frac{\epsilon}{2} \vec E^2 = \frac{1}{2\epsilon} \vec D^2 \end{array}$ &
     $\begin{array}{@{}l} w_{\ir mag} = \frac{1}{2} \vec H \vec B = \\ = \frac{\mu}{2} \vec H^2 = \frac{1}{2\mu} \vec B^2 \end{array}$\\ \mrule
     Energie: & $W_{\ir el} = \int\limits_V w_{\ir el} \diff V$ & $W_{\ir mag} = \int\limits_V w_{\ir mag} \diff V$\\ \brule
 \end{tabular*}\\

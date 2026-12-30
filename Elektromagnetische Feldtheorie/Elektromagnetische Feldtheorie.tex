@@ -12,6 +12,7 @@
 \usepackage{latex4ei}
 \usepackage{makecell}
 \usepackage{tabularx}
+\usepackage{amsmath,amssymb,array}
 
 % Colors
 \RequirePackage{latex4ei/latex4ei_colors}
@@ -158,10 +159,10 @@ $\left(\Delta - \varepsilon\mu \frac{\partial^2}{\partial t^2}\right) \vect{\Phi
     D'Alembertsche Lösung: $u(x,t) = f_1(ct-x)+f_2(ct+x)$\\
     \subsection{Dreidimensionale ebene Wellen}
     Annahhmen: $\sigma, \rho_0, \vec j_0 = 0$ \\
-    Nebenbedingungen: $\div\vec E =\div \vec H = 0$ \quad $\rot \vec E = -\mu\frac{\partial\vec H}{\partial t}$ \quad $\rot \vec H = \frac{\partial\vec E}{\partial t}$\\
+    Nebenbedingungen: $\div\vec E =\div \vec H = 0$ \quad $\rot \vec E = -\mu\frac{\partial\vec H}{\partial t}$ \quad $\rot \vec H = \epsilon\frac{\partial\vec E}{\partial t}$\\
     \boxed{\vec k = k\vec n, \omega=kc} Dabei muss gelten: $\frac{\omega}{\abs{\vec k}} = c = \frac{1}{\sqrt{\epsilon\mu}}$\\
 $\vec E(t,\vec r) = \vec E_0(\omega t-\vec k\vec r)$ mit $\vec k\vec E_0(.) = 0$\\
-$\vec E_0(\vec r,t) =\frac{\vec k}{\epsilon \omega} \times \vec H_0(\vec r,t) = -Z\vec n \times \vec H_0(.)$\\
+$\vec E_0(\vec r,t) =-\frac{\vec k}{\epsilon \omega} \times \vec H_0(\vec r,t) = -Z\vec n \times \vec H_0(.)$\\
 $\vec H(t,\vec r) = \vec H_0(\omega t-\vec k\vec r)$ mit $\vec k\vec H_0(.) = 0$\\
 $\vec H_0(\vec r,t) =\frac{\vec k}{\mu \omega} \times \vec E_0(\vec r,t)= \frac{\vec n}{Z}\times \vec E_0(.)$\\
     Dispersionsrelation: $\omega(\vec k) = \frac{1}{\sqrt{\epsilon\mu}}\abs{\vec k}$\\
@@ -180,7 +181,7 @@ $\vec E(\vec r,t) = E_{01} \cos(\omega t -\vec k\vec r + \varphi_1) \vec e_1 + E
     Harmonische, ebene EM Wellen ($\sigma = 0$)\\
 
     Ellipsengleichung:\\
-$\left(\frac{E_1}{E_{01}}\right)^2 + \left(\frac{E_2}{E_{02}}\right)^2 - 2\left(\frac{E_1}{E_{02}}\right)\left(\frac{E_1}{E_{02}}\right) \cos(\varphi_{02} - \varphi_{01}) = \sin^2(\varphi_{02} - \varphi_{01})$\\
+$\left(\frac{E_1}{E_{01}}\right)^2 + \left(\frac{E_2}{E_{02}}\right)^2 - 2\left(\frac{E_1}{E_{01}}\right)\left(\frac{E_2}{E_{02}}\right) \cos(\varphi_{02} - \varphi_{01}) = \sin^2(\varphi_{02} - \varphi_{01})$\\
     Linear: $\varphi_{02} - \varphi_{01} = n\pi$ \qquad $\frac{E_1}{E_{01}} = \pm \frac{E_2}{E_{02}}$\\
     Kreis: $\varphi_{02} - \varphi_{01} = (n+\frac{1}{2}) \pi \ \land \ E_{01} = E_{02}$ \qquad $\left(\frac{E_1}{E_{01}}\right)^2 + \left(\frac{E_2}{E_{02}}\right)^2$\\
 

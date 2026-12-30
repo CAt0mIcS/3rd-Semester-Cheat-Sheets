@@ -35,16 +35,16 @@ $\Rightarrow$ Wellengleichungen:
 Die Poissongleichung folgt der Zeit instantan, beschreibt also keine Wellenausbreitung (quasistatischer Teil des $\vec E$-Feldes) \\
 Die untere Gleichung beschreibt den Ausbreitungsanteil des EM-Feldes \\
 
-TODO: Umkehroperationen von grad/div/laplace (z.B. Coulomb-Integral)
-
 \textbf{Homogene Wellengleichungen:}\\
 $\vec E$-Feld: $\epsilon \mu \frac{\partial^2}{\partial t^2} \vec E (\vec r, t) - \Delta \vec E (\vec r, t) = \vec 0$\\
 $\vec B$-Feld: $\epsilon \mu \frac{\partial^2}{\partial t^2} \vec B (\vec r, t) - \Delta \vec B (\vec r, t) = \vec 0$\\
 Elektromagn. Skalarpot. $\Phi(\vec r,t)$ folgt $\rho(\vec r, t)$ ohne Verzögerung!\\
 \\
-NF Anteil: $-\nabla \Phi$ \qquad HF Anteil: $\frac{\partial \vec j}{\partial t}$\\
+NF Anteil: $-\nabla \Phi$ \qquad HF Anteil: $\frac{\partial \vec A}{\partial t}$\\
 Transversale Stromdichte: $\vec j_t = \vec j - \varepsilon\frac{\partial}{\partial t} (\nabla \Phi)$\\
 
 %Fuck-Tor des Fickeschen Gesetzes:\\ 
 Biot-Savart Gesetz für konstanten, homogenen Strom (Coulombeichung): \\
-$\vec H(\vec r) = \frac{I}{4 \pi } \int\limits_\gamma \frac{\diff \vec r \times (\vec r - \vec r')}{|\vec r - \vec r'|^3}$\\
+\begin{equation*}
+    \vec H(\vec r) = \frac{I}{4 \pi } \int\limits_\gamma \frac{\diff \vec r' \times (\vec r - \vec r')}{|\vec r - \vec r'|^3}
+\end{equation*}
